@@ -1,0 +1,938 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #e9ecef;
+    color: #333;
+    transition: background-color 0.3s ease;
+}
+
+/* Top Black Bar */
+.top-bar {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    background-color: #000;
+    color: #fff;
+    padding: 5px 15px;
+    font-size: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 10;
+}
+
+.top-bar .crisis-alert a {
+    color: #ffc107;
+    text-decoration: none;
+}
+
+.top-bar .crisis-alert a:hover {
+    text-decoration: underline;
+}
+
+.top-bar .top-links a {
+    color: #fff;
+    margin-right: 10px;
+    font-size: 14px;
+}
+
+.top-bar .top-links a:hover {
+    text-decoration: underline;
+}
+
+/* Main White Navigation Bar */
+.main-navbar {
+    background-color: #fff;
+    border-bottom: 1px solid #ddd;
+    padding: 10px 0;
+    position: sticky;
+    top: 40px;
+    width: 100%;
+    z-index: 9;
+    display: flex;
+    align-items: center;
+}
+
+/* Ensures proper alignment within the container */
+.main-navbar .container {
+    display: flex;
+    justify-content: flex-start; /* Align items to the left */
+    align-items: center;
+    width: 100%; /* Ensure the container takes up the full width */
+}
+
+/* Navbar Brand (Logo) */
+.main-navbar .navbar-brand img {
+    max-width: 100px;
+    height: auto;
+}
+
+/* Navbar Items */
+.main-navbar .navbar-nav {
+    display: flex;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* Individual Navbar Item */
+.main-navbar .navbar-nav .nav-item {
+    margin: 0 10px;
+}
+
+/* Navbar Link Styling */
+.main-navbar .navbar-nav .nav-link {
+    color: #000;
+    font-weight: bold;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 5px 10px;
+    transition: color 0.3s ease;
+}
+
+/* Hover Effect for Navbar Links */
+.main-navbar .navbar-nav .nav-link:hover {
+    color: #ffc107;
+    border-bottom: 2px solid #ffc107;
+}
+
+/* Dropdown Menu Positioning Fix */
+.main-navbar .navbar-nav .dropdown-menu {
+    position: absolute;
+    top: 50px; /* Adjust dropdown position */
+    left: 0;
+    right: 0;
+    min-width: 330px; /* Set a minimum width for the dropdown */
+    width: auto; /* Let the width auto adjust based on content */
+}
+
+/* Optionally, make the dropdown items wider */
+.main-navbar .navbar-nav .dropdown-item {
+    padding: 10px 20px; /* Increase padding for more space */
+    font-size: 16px; /* Adjust font size to make it more readable */
+}
+
+.main-navbar .navbar-nav .dropdown-item:hover {
+    background-color: #ffc107; /* Change background color on hover */
+    color: #fff; /* Change text color on hover */
+}
+
+
+/* Styling for Search Icon */
+.main-navbar .search-icon {
+    font-size: 18px;
+    color: #000;
+    cursor: pointer;
+    padding: 5px 10px;
+    transition: color 0.3s ease;
+}
+
+/* Hover Effect for Search Icon */
+.main-navbar .search-icon:hover {
+    color: #ffc107;
+}
+
+/* Styling for Donate Button */
+.main-navbar .btn-donate-box {
+    background-color: #ffc107;
+    color: #000;
+    font-weight: bold;
+    text-transform: uppercase;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 2px;
+    text-decoration: none;
+    font-size: 14px;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Hover Effect for Donate Button */
+.main-navbar .btn-donate-box:hover {
+    background-color: #e0a800;
+    color: #fff;
+}
+
+
+
+/* Full-screen carousel styling */
+#pictureSlider,
+#pictureSlider .carousel-inner,
+#pictureSlider .carousel-item,
+#pictureSlider img {
+    width: 100vw; /* Full width of the viewport */
+    height: 100vh; /* Full height of the viewport */
+    object-fit: cover; /* Ensure images fill the screen without distortion */
+    object-position: center center; /* Center the image */
+    overflow: hidden;
+    position: relative; /* Allows stacking of elements like captions */
+    z-index: 1; /* Keep the slider below the top bar */
+}
+
+/* Center captions for full-screen display */
+#pictureSlider .carousel-caption {
+    position: absolute;
+    bottom: 20%; /* Adjust for better placement */
+    left: 10%; /* Align left for modern layout */
+    text-align: left;
+    max-width: 500px;
+    color: #fff;
+    animation: fadeIn 1s ease-in-out; /* Smooth fade-in effect */
+    z-index: 2; /* Ensure captions appear above the slider */
+}
+
+/* Adjust caption text for full screen */
+#pictureSlider .carousel-caption h5 {
+    font-size: 3rem; /* Larger font size for emphasis */
+    font-weight: bold;
+    margin-bottom: 15px;
+    text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.7); /* Text shadow for readability */
+}
+
+#pictureSlider .carousel-caption p {
+    font-size: 1.2rem;
+    margin-bottom: 25px;
+    text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.7); /* Text shadow for readability */
+}
+
+/* Button styling inside the captions */
+#pictureSlider .carousel-caption .btn {
+    font-size: 1rem;
+    padding: 12px 25px;
+    border-radius: 30px;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin: 10px 5px 10px 0;
+    transition: all 0.3s ease;
+    background-color: rgb(255, 166, 0); /* Bright button color */
+    color: #fff;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+#pictureSlider .carousel-caption .btn:hover {
+    background-color: #e68900; /* Slightly darker on hover */
+    transform: scale(1.1); /* Slight zoom effect */
+    box-shadow: 0px 6px 12px rgba(0, 0, 0, 0.4);
+}
+
+/* Customize navigation controls (smaller circles and better centering) */
+.carousel-control-prev,
+.carousel-control-next {
+    width: 40px; /* Circle size */
+    height: 40px; /* Circle size */
+    top: 50%; /* Center vertically */
+    transform: translateY(-50%); /* Ensure perfect centering */
+    background: #ffffff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+    transition: background-color 0.3s ease;
+    opacity: 0.8; /* Slightly transparent by default */
+}
+
+.carousel-control-prev:hover,
+.carousel-control-next:hover {
+    background: #ff9800; /* Highlight on hover */
+    opacity: 1; /* Fully opaque on hover */
+}
+
+/* Adjust arrow icon size and alignment */
+.carousel-control-prev .fas.fa-arrow-left,
+.carousel-control-next .fas.fa-arrow-right {
+    font-size: 1.5rem; /* Adjust arrow icon size */
+    color: #000;
+    position: relative;
+    top: 0; /* Center inside the circle */
+}
+
+.carousel-control-prev:hover .fas.fa-arrow-left,
+.carousel-control-next:hover .fas.fa-arrow-right {
+    color: #fff; /* White color on hover */
+}
+
+/* Smooth fade-in animation for captions */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsiveness: Adjust styles for smaller screens */
+@media (max-width: 768px) {
+    .top-bar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .main-navbar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .main-navbar .navbar-nav {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .social-icons {
+        margin-top: 10px;
+    }
+
+    #pictureSlider .carousel-caption h5 {
+        font-size: 2rem;
+    }
+
+    #pictureSlider .carousel-caption p {
+        font-size: 1rem;
+    }
+
+    #pictureSlider .carousel-caption .btn {
+        font-size: 0.9rem;
+        padding: 8px 15px;
+    }
+}
+
+
+/* About Section */
+.about-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 60px 80px;
+    background-color: #fff; /* Ensure background remains white */
+    color: #000; /* Default text color */
+    transition: transform 0.3s ease-in-out;
+}
+
+.about-section:hover {
+    transform: scale(1.02);
+}
+
+.about-content {
+    flex: 1;
+    margin-right: 40px;
+}
+
+.about-content h2 {
+    position: relative; /* Allows the pseudo-element for the yellow line */
+    font-size: 2.5rem; /* Same font size as programs section */
+    margin-bottom: 20px;
+    color: #000; /* Black title color */
+    padding-left: 20px; /* Space for the yellow line */
+    display: inline-block; /* Keeps the yellow line attached to the text */
+}
+
+.about-content h2::before {
+    content: ""; /* Creates the yellow line */
+    position: absolute;
+    left: 0; /* Align to the left edge of the title */
+    top: 0;
+    width: 5px; /* Thickness of the line */
+    height: 100%; /* Matches the height of the text */
+    background-color: #ffc107; /* Yellow color */
+    border-radius: 2px; /* Optional rounded edges */
+}
+
+.about-content p {
+    font-size: 1.2rem;
+    line-height: 1.8;
+    margin-bottom: 20px;
+    color: #000; /* Ensure paragraph text is black */
+}
+
+.about-btn {
+    display: inline-block;
+    background-color: #ff9800; /* Button color */
+    color: #fff; /* White text for contrast */
+    padding: 10px 20px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.about-btn:hover {
+    background-color: #004aad; /* Blue button on hover */
+    color: #fff;
+    transform: translateY(-3px);
+}
+
+.map-container img {
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Soft shadow for the map */
+}
+
+/* Programs Section */
+.programs-section {
+    padding: 40px 20px;
+    background-color: #f8f9fa;
+    text-align: left; /* Ensure the text inside is aligned to the left */
+}
+
+/* Title for Programs Section */
+.programs-section h2 {
+    position: relative; /* Allows the pseudo-element for the yellow line */
+    font-size: 2.5rem; /* Same font size as About section title */
+    color: #000; /* Black title color */
+    margin-bottom: 10px;
+    padding-left: 20px; /* Space for the yellow line */
+    display: inline-block; /* Keeps the yellow line attached to the text */
+    text-align: left; /* Ensures the title is aligned to the left */
+}
+
+
+.programs-section h2::before {
+    content: ""; /* Creates the yellow line */
+    position: absolute;
+    left: 0; /* Align to the left edge of the title */
+    top: 0;
+    width: 5px; /* Thickness of the line */
+    height: 100%; /* Matches the height of the text */
+    background-color: #ffc107; /* Yellow color */
+    border-radius: 2px; /* Optional rounded edges */
+}
+
+.programs-section p {
+    font-size: 1em;
+    color: #555;
+    margin-bottom: 30px;
+}
+
+/* Cards Grid */
+.programs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); /* Wider cards */
+    gap: 20px;
+}
+
+/* Individual Card */
+.program-card {
+    position: relative;
+    width: 100%;
+    height: 350px; /* Adjust height */
+    overflow: hidden;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+    cursor: pointer;
+}
+
+.program-card:hover {
+    box-shadow: 0 8px 12px rgba(0, 0, 0, 0.2);
+    transform: translateY(-5px);
+}
+
+
+/* Card Front */
+.program-card .card-front {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    z-index: 1;
+    transition: opacity 0.3s ease;
+}
+
+.program-card:hover .card-front {
+    opacity: 0.5; /* Dim the front when hovered */
+}
+
+/* Card Title on Front */
+.program-card .card-title {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    color: white;
+    font-size: 1.5em;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+/* Card Back */
+.program-card .card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.9); /* Slightly darker for contrast */
+    color: white;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transform: translateY(100%); /* Start off-screen below */
+    transition: transform 0.5s ease;
+    z-index: 2;
+    text-align: center;
+}
+
+/* Hover Effect to Reveal Back */
+.program-card:hover .card-back {
+    transform: translateY(0); /* Slide up on hover */
+}
+
+/* Back Content Text */
+.program-card .card-back p {
+    font-size: 1.2em; /* Larger text for visibility */
+    color: white; /* Ensure text remains white */
+    margin-bottom: 20px;
+    line-height: 1.5;
+}
+
+/* Back Button */
+.program-card .card-back a {
+    text-decoration: none;
+    color: white;
+    background: linear-gradient(45deg, #ff6f61, #ff9800); /* Gradient button */
+    padding: 10px 20px;
+    border-radius: 50px; /* Rounded button */
+    font-weight: bold;
+    text-transform: uppercase;
+    transition: background 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.program-card .card-back a:hover {
+    background: linear-gradient(45deg, #ff9800, #ff6f61); /* Reverse gradient */
+    transform: translateY(-3px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+}
+
+
+/* Preparedness Mission Section */
+.preparedness-mission {
+    background-color: #ff9800;
+    padding: 50px 20px;
+    margin-bottom: 50px;
+    position: relative;
+    overflow: hidden;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.content {
+    margin-bottom: 40px;
+}
+
+.text h2 {
+    font-size: 36px;
+    font-weight: bold;
+    color: #333;
+}
+
+.text p {
+    font-size: 18px;
+    color: #000; /* Changed text to black */
+    margin-bottom: 20px;
+}
+
+.btn-become-volunteer {
+    display: inline-block;
+    padding: 12px 25px;
+    font-size: 18px;
+    font-weight: bold;
+    background-color: black;
+    color: #fff;
+    border: 2px solid #fff;
+    border-radius: 30px;
+    transition: transform 0.3s, box-shadow 0.3s;
+    margin-bottom: 30px;
+}
+
+.btn-become-volunteer:hover {
+    transform: scale(1.1);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    background-color: #003366; /* Slightly darker blue on hover */
+}
+
+.features {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.feature-box {
+    background: #fff;
+    width: 250px;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s, background-color 0.3s;
+}
+
+.feature-box:hover {
+    transform: translateY(-10px);
+    background-color: #f7c04a;
+}
+
+.icon-img {
+    width: 50px;
+    height: 50px;
+    margin-bottom: 10px;
+}
+
+h3 {
+    color: #333; /* Changed feature headings to black */
+    margin-bottom: 10px;
+}
+
+p {
+    color: #000; /* Changed feature descriptions to black */
+}
+
+/* Animated Counters */
+.counters {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 40px;
+}
+
+.counter {
+    color: #fff;
+    font-size: 20px;
+    text-align: center;
+}
+
+.count {
+    font-size: 48px;
+    font-weight: bold;
+}
+
+/* Background Animation */
+.preparedness-mission::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), transparent);
+    animation: slide 10s infinite;
+}
+
+@keyframes slide {
+    0% {
+        transform: translateX(-100%);
+    }
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+    .features {
+        flex-direction: column;
+        align-items: center;
+    }
+    .counters {
+        flex-direction: column;
+    }
+}
+
+.section {
+    padding: 40px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .title {
+    display: flex;
+    align-items: center;
+    margin-bottom: 30px;
+  }
+
+  .title-line {
+    width: 4px;
+    height: 40px;
+    background-color: #f4c30b;
+    margin-right: 15px;
+  }
+
+  .title-text {
+    font-size: 28px;
+    font-weight: bold;
+    color: #333;
+  }
+
+  .icons-container {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .icon-box {
+    text-align: center;
+    flex: 1 1 22%;
+    max-width: 22%;
+    margin: 10px 0;
+  }
+
+  .icon-circle {
+    width: 100px;
+    height: 100px;
+    background-color: #f4c30b;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 15px;
+    color: #fff;
+    font-size: 40px;
+  }
+
+  .icon-text {
+    font-size: 18px;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 10px;
+  }
+
+  .icon-description {
+    font-size: 14px;
+    color: #555;
+  }
+
+  @media (max-width: 768px) {
+    .icon-box {
+      max-width: 100%;
+      flex: 1 1 100%;
+    }
+
+    .icon-circle {
+      width: 80px;
+      height: 80px;
+      font-size: 30px;
+    }
+  }
+
+
+/* Mission Section */
+.mission-section {
+    position: relative;
+    height: 100vh; /* Full-screen height */
+    overflow: hidden;
+    margin-top: 50px; /* Optional: add margin-top to create space before this section */
+}
+
+.mission-image {
+    background-image: url('missiovid.jpg '); /* Replace with your image */
+    background-size: cover;
+    background-position: center;
+    height: 100%;
+    position: relative;
+}
+
+.overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    text-align: center;
+    padding: 20px;
+    max-width: 600px;
+    width: 100%;
+    z-index: 2;
+}
+
+.overlay h2 {
+    font-size: 36px;
+    margin-bottom: 20px;
+}
+
+.overlay p {
+    font-size: 16px;
+    margin-bottom: 30px;
+}
+
+.play-button,
+.see-more-btn {
+    display: inline-block;
+    padding: 10px 20px;
+    font-size: 18px;
+    margin: 10px;
+    text-decoration: none;
+    color: white;
+    border-radius: 30px;
+    border: 2px solid white;
+    transition: all 0.3s ease;
+}
+
+.play-button {
+    background-color: rgba(0, 0, 0, 0.5); /* Dark background for play button */
+}
+
+.play-button:hover {
+    background-color: rgba(0, 0, 0, 0.7);
+    transform: scale(1.1);
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+.see-more-btn {
+    background-color: transparent;
+    color: white;
+    border: 2px solid white;
+    padding: 10px 20px;
+    margin-top: 20px;
+}
+
+.see-more-btn:hover {
+    background-color: white;
+    color: #333;
+    transform: scale(1.1);
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+/* For mobile responsiveness */
+@media (max-width: 768px) {
+    .overlay h2 {
+        font-size: 28px;
+    }
+
+    .overlay p {
+        font-size: 14px;
+    }
+
+    .play-button,
+    .see-more-btn {
+        font-size: 16px;
+        padding: 8px 16px;
+    }
+}
+
+
+
+/* Title for Inspiration Section */
+.inspiration-section h2 {
+    position: relative;
+    font-size: 2.5rem; /* Same font size as in Programs section */
+    color: black;
+    margin-bottom: 10px; /* Match margin with other sections */
+    padding-left: 20px; /* Space for yellow line */
+    display: inline-block; /* Keeps the yellow line attached to the text */
+    text-align: left; /* Align title to the left */
+    transition: color 0.3s ease;
+}
+
+.inspiration-section h2::before {
+    content: ""; /* Creates the yellow line */
+    position: absolute;
+    left: 0; /* Align to the left edge of the title */
+    top: 0;
+    width: 5px; /* Thickness of the line */
+    height: 100%; /* Matches the height of the text */
+    background-color: #ffc107; /* Yellow color */
+    border-radius: 2px; /* Optional rounded edges */
+}
+
+.inspiration-section h2:hover {
+    color: #ffcc00; /* Hover effect */
+}
+
+
+.inspiration-grid {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+    flex-wrap: nowrap;
+    padding: 20px;
+    overflow-x: auto;
+}
+
+.inspiration-story {
+    flex: 0 0 auto;
+    width: 300px;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.inspiration-story:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.story-content {
+    padding: 20px;
+}
+
+.story-content h3 {
+    font-size: 1.5rem;
+    color: black;
+    margin-bottom: 10px;
+}
+
+.story-content p {
+    font-size: 1rem;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+/* Read Article Button */
+.read-article-btn {
+    background-color: #ffc107; /* Default yellow background */
+    color: #004aad; /* Default text color */
+    padding: 10px 15px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    border: 2px solid transparent; /* Border for the button */
+    transition: background-color 0.3s, color 0.3s, transform 0.3s ease, border 0.3s ease;
+    display: inline-block;
+}
+
+/* Hover effect on Read Article button */
+.read-article-btn:hover {
+    background-color: #004aad; /* Change to blue when hovered */
+    color: #ffffff; /* Change text color to white when hovered */
+    transform: translateY(-3px); /* Slight lift effect */
+    border: 2px solid #004aad; /* Adding blue border when hovered */
+}
+
+/* Active state (button clicks) */
+.read-article-btn:active {
+    background-color: #003366; /* Darker blue when clicked */
+    color: #ffffff;
+    transform: translateY(1px); /* Button "press" effect */
+}
+
+/* Footer Styling */
+.custom-footer {
+    background-color: black; /* Black background color */
+    color: white !important; /* Force white text color */
+    padding: 20px; /* Spacing around the content */
+    text-align: center; /* Center-align text */
+    font-size: 16px; /* Ensure text size is readable */
+    line-height: 1.5; /* Improve readability */
+}
+
+
+
+
+
+
+
+

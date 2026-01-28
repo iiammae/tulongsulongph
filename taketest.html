@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CPR Training - Take Test Now</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f8f9fa;
+            color: #212529;
+        }
+        .navbar {
+            background-color: black;
+            margin-bottom: 20px;
+        }
+        .navbar-brand {
+            color: white;
+            font-weight: bold;
+        }
+        .card {
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+            padding: 20px;
+        }
+        footer {
+            padding: 10px;
+            background-color: #343a40;
+            color: #ffffff;
+        }
+        footer a {
+            color: white;
+            text-decoration: none;
+        }
+        .page-title {
+            font-size: 36px;
+            font-weight: bold;
+            color: #000000;
+            margin-bottom: 20px;
+        }
+        .question-container {
+            margin-bottom: 20px;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            padding: 20px;
+            background-color: #ffffff;
+            transition: transform 0.2s;
+        }
+        .question-container:hover {
+            transform: scale(1.02);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+        .question-container label {
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="#">CPR & First Aid Training</a>
+    </div>
+</nav>
+
+<div class="container mt-4">
+    <div class="card">
+        <div class="card-body">
+            <div class="page-title">
+                Take the CPR Training Test
+            </div>
+            <form id="quizForm">
+                <!-- Question 1 -->
+                <div class="question-container">
+                    <label>1. What is the first step when someone collapses and is unresponsive?</label>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="q1" value="a" id="q1a">
+                        <label class="form-check-label" for="q1a">Call 911</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="q1" value="b" id="q1b">
+                        <label class="form-check-label" for="q1b">Start CPR immediately</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="q1" value="c" id="q1c">
+                        <label class="form-check-label" for="q1c">Check for a pulse</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="q1" value="d" id="q1d">
+                        <label class="form-check-label" for="q1d">Give rescue breaths</label>
+                    </div>
+                </div>
+
+                <!-- Question 2 -->
+                <div class="question-container">
+                    <label>2. What should you do if a person is choking but still conscious?</label>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="q2" value="a" id="q2a">
+                        <label class="form-check-label" for="q2a">Call 911</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="q2" value="b" id="q2b">
+                        <label class="form-check-label" for="q2b">Perform CPR</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="q2" value="c" id="q2c">
+                        <label class="form-check-label" for="q2c">Administer the Heimlich maneuver</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="q2" value="d" id="q2d">
+                        <label class="form-check-label" for="q2d">Give the person water</label>
+                    </div>
+                </div>
+
+               <!-- Question 3 -->
+<div class="question-container">
+    <label>3. Which of the following is NOT part of using an AED?</label>
+    <div class="form-check">
+        <input class="form-check-input" type="radio" name="q3" value="a" id="q3a">
+        <label class="form-check-label" for="q3a">Turn on the AED</label>
+    </div>
+    <div class="form-check">
+        <input class="form-check-input" type="radio" name="q3" value="b" id="q3b">
+        <label class="form-check-label" for="q3b">Attach pads to the chest</label>
+    </div>
+    <div class="form-check">
+        <input class="form-check-input" type="radio" name="q3" value="c" id="q3c">
+        <label class="form-check-label" for="q3c">Give a shock without analyzing the rhythm</label>
+    </div>
+    <div class="form-check">
+        <input class="form-check-input" type="radio" name="q3" value="d" id="q3d">
+        <label class="form-check-label" for="q3d">Follow the AED's voice instructions</label>
+    </div>
+</div>
+
+<!-- Question 4 -->
+<div class="question-container">
+    <label>4. What is the correct compression depth for adult CPR?</label>
+    <div class="form-check">
+        <input class="form-check-input" type="radio" name="q4" value="a" id="q4a">
+        <label class="form-check-label" for="q4a">1 inch</label>
+    </div>
+    <div class="form-check">
+        <input class="form-check-input" type="radio" name="q4" value="b" id="q4b">
+        <label class="form-check-label" for="q4b">At least 2 inches</label>
+    </div>
+    <div class="form-check">
+        <input class="form-check-input" type="radio" name="q4" value="c" id="q4c">
+        <label class="form-check-label" for="q4c">At least 3 inches</label>
+    </div>
+    <div class="form-check">
+        <input class="form-check-input" type="radio" name="q4" value="d" id="q4d">
+        <label class="form-check-label" for="q4d">4 inches</label>
+    </div>
+</div>
+
+<!-- Question 5 -->
+<div class="question-container">
+    <label>5. What is the universal choking sign?</label>
+    <div class="form-check">
+        <input class="form-check-input" type="radio" name="q5" value="a" id="q5a">
+        <label class="form-check-label" for="q5a">Holding the chest</label>
+    </div>
+    <div class="form-check">
+        <input class="form-check-input" type="radio" name="q5" value="b" id="q5b">
+        <label class="form-check-label" for="q5b">Pointing to the throat</label>
+    </div>
+    <div class="form-check">
+        <input class="form-check-input" type="radio" name="q5" value="c" id="q5c">
+        <label class="form-check-label" for="q5c">Clutching the throat</label>
+    </div>
+    <div class="form-check">
+        <input class="form-check-input" type="radio" name="q5" value="d" id="q5d">
+        <label class="form-check-label" for="q5d">Holding the stomach</label>
+    </div>
+</div>
+
+<!-- Question 6 -->
+<div class="question-container">
+    <label>6. If a person is not breathing and you are alone, what should you do first?</label>
+    <div class="form-check">
+        <input class="form-check-input" type="radio" name="q6" value="a" id="q6a">
+        <label class="form-check-label" for="q6a">Begin chest compressions</label>
+    </div>
+    <div class="form-check">
+        <input class="form-check-input" type="radio" name="q6" value="b" id="q6b">
+        <label class="form-check-label" for="q6b">Call 911</label>
+    </div>
+    <div class="form-check">
+        <input class="form-check-input" type="radio" name="q6" value="c" id="q6c">
+        <label class="form-check-label" for="q6c">Provide rescue breathing</label>
+    </div>
+    <div class="form-check">
+        <input class="form-check-input" type="radio" name="q6" value="d" id="q6d">
+        <label class="form-check-label" for="q6d">Check for a pulse</label>
+    </div>
+</div>
+
+<!-- Question 7 -->
+<div class="question-container">
+    <label>7. What should you do if the AED advises a shock?</label>
+    <div class="form-check">
+        <input class="form-check-input" type="radio" name="q7" value="a" id="q7a">
+        <label class="form-check-label" for="q7a">Shock immediately</label>
+    </div>
+    <div class="form-check">
+        <input class="form-check-input" type="radio" name="q7" value="b" id="q7b">
+        <label class="form-check-label" for="q7b">Wait for EMS to arrive</label>
+    </div>
+    <div class="form-check">
+        <input class="form-check-input" type="radio" name="q7" value="c" id="q7c">
+        <label class="form-check-label" for="q7c">Press the shock button when prompted</label>
+    </div>
+    <div class="form-check">
+        <input class="form-check-input" type="radio" name="q7" value="d" id="q7d">
+        <label class="form-check-label" for="q7d">Continue CPR</label>
+    </div>
+</div>
+
+<!-- Question 8 -->
+<div class="question-container">
+    <label>8. How long should you perform CPR on an unresponsive person?</label>
+    <div class="form-check">
+        <input class="form-check-input" type="radio" name="q8" value="a" id="q8a">
+        <label class="form-check-label" for="q8a">Until they breathe on their own</label>
+    </div>
+    <div class="form-check">
+        <input class="form-check-input" type="radio" name="q8" value="b" id="q8b">
+        <label class="form-check-label" for="q8b">Until emergency responders arrive or the person regains consciousness</label>
+    </div>
+    <div class="form-check">
+        <input class="form-check-input" type="radio" name="q8" value="c" id="q8c">
+        <label class="form-check-label" for="q8c">Until you feel tired</label>
+    </div>
+    <div class="form-check">
+        <input class="form-check-input" type="radio" name="q8" value="d" id="q8d">
+        <label class="form-check-label" for="q8d">For 10 minutes</label>
+    </div>
+</div>
+
+<!-- Question 9 -->
+<div class="question-container">
+    <label>9. When should you call 911 for someone experiencing chest pain?</label>
+    <div class="form-check">
+        <input class="form-check-input" type="radio" name="q9" value="a" id="q9a">
+        <label class="form-check-label" for="q9a">Only if they lose consciousness</label>
+    </div>
+    <div class="form-check">
+        <input class="form-check-input" type="radio" name="q9" value="b" id="q9b">
+        <label class="form-check-label" for="q9b">If their chest pain lasts more than 10 minutes</label>
+    </div>
+    <div class="form-check">
+        <input class="form-check-input" type="radio" name="q9" value="c" id="q9c">
+        <label class="form-check-label" for="q9c">If they are having trouble breathing</label>
+    </div>
+    <div class="form-check">
+        <input class="form-check-input" type="radio" name="q9" value="d" id="q9d">
+        <label class="form-check-label" for="q9d">Anytime they complain of chest pain</label>
+    </div>
+</div>
+
+<!-- Question 10 -->
+<div class="question-container">
+    <label>10. How do you know if someone needs CPR?</label>
+    <div class="form-check">
+        <input class="form-check-input" type="radio" name="q10" value="a" id="q10a">
+        <label class="form-check-label" for="q10a">They are responsive but pale</label>
+    </div>
+    <div class="form-check">
+        <input class="form-check-input" type="radio" name="q10" value="b" id="q10b">
+        <label class="form-check-label" for="q10b">They are breathing but unconscious</label>
+    </div>
+    <div class="form-check">
+        <input class="form-check-input" type="radio" name="q10" value="c" id="q10c">
+        <label class="form-check-label" for="q10c">They are unresponsive and not breathing</label>
+    </div>
+    <div class="form-check">
+        <input class="form-check-input" type="radio" name="q10" value="d" id="q10d">
+        <label class="form-check-label" for="q10d">They are responsive but not breathing</label>
+    </div>
+</div>
+
+
+                <!-- Submit Button -->
+                <button type="button" class="btn btn-primary w-100" onclick="submitQuiz()">Submit Test</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<footer class="text-center mt-4">
+    <p>&copy; 2024 CPR & First Aid Training. <a href="index.html">Home</a></p>
+</footer>
+
+<!-- Modal for Results -->
+<div class="modal fade" id="resultModal" tabindex="-1" aria-labelledby="resultModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="resultModalLabel">Test Results</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body" id="resultText">
+                <!-- Dynamic result text -->
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <a href="cprtraining.html" class="btn btn-primary">Exit</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script>
+    function submitQuiz() {
+        var score = 0;
+        var totalQuestions = 10;
+        var answers = {
+            q1: "a",
+            q2: "c",
+            q3: "c",
+            q4: "b",
+            q5: "c",
+            q6: "b",
+            q7: "c",
+            q8: "b",
+            q9: "b",
+            q10: "c"
+        };
+
+        for (var i = 1; i <= totalQuestions; i++) {
+            var question = document.querySelector('input[name="q' + i + '"]:checked');
+            if (question && question.value === answers['q' + i]) {
+                score++;
+            }
+        }
+
+        var passRate = 60;
+        var resultText = document.getElementById("resultText");
+
+        if ((score / totalQuestions) * 100 >= passRate) {
+            resultText.innerHTML = "<h4 class='text-success'>Congratulations! You have passed the CPR Training Test.</h4>";
+        } else {
+            resultText.innerHTML = "<h4 class='text-danger'>You have failed the test. Please try again.</h4>";
+        }
+
+        var resultModal = new bootstrap.Modal(document.getElementById('resultModal'));
+        resultModal.show();
+    }
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

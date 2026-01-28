@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Disaster Preparedness</title>
+    <link href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome CDN link -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+    <link
+    href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css"
+    rel="stylesheet">
+
+    <style>
+/* Fullscreen Section */
+.fullscreen-section {
+  position: relative;
+  width: 100%;
+  height: 100vh; /* Fullscreen height */
+  overflow: hidden;
+  background-color: #000; /* Black background for fullscreen */
+}
+
+.image-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+}
+
+/* Overlay Section */
+.overlay-container {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background-color: black; /* Yellow background */
+  color: #000; /* Black text */
+  padding: 40px;
+  z-index: 2; /* Appears above the image */
+  display: flex;
+  justify-content: center; /* Center content horizontally */
+  align-items: center; /* Center content vertically */
+}
+
+.text-content {
+  display: flex;
+  justify-content: space-between; /* Separate left and right sections */
+  align-items: center; /* Align content in the middle vertically */
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Left Section */
+.text-left {
+  flex: 1;
+  text-align: left;
+}
+
+.subheading {
+  font-size: 1.5rem;
+  color:  rgb(255, 166, 0); /* White subheading text */
+  text-transform: uppercase;
+  margin-bottom: 15px;
+}
+
+.main-heading {
+  font-size: 3.5rem; /* Larger heading size */
+  font-weight: bold;
+  margin-bottom: 20px;
+  line-height: 1.2;
+  color: #fff; /* White main heading text */
+}
+
+/* Right Section */
+.text-right {
+  flex: 1;
+  padding-left: 40px; /* Adds space between left and right sections */
+}
+
+.description {
+  font-size: 1.2rem;
+  line-height: 1.8;
+  color: #fff; /* White description text */
+  text-align: justify;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .text-content {
+    flex-direction: column; /* Stack left and right sections vertically */
+    align-items: center;
+    text-align: center; /* Center-align text for smaller screens */
+  }
+
+  .text-left,
+  .text-right {
+    flex: unset;
+    padding: 0;
+    margin-bottom: 20px; /* Add space between sections */
+  }
+
+  .main-heading {
+    font-size: 2.5rem;
+  }
+
+  .description {
+    font-size: 1rem;
+  }
+}
+
+.who-we-are-section {
+  background-color: #f9f9f9;
+  padding: 4rem 1.5rem;
+}
+
+.container {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+  gap: 3rem;
+}
+
+.text-container {
+  flex: 1;
+  max-width: 600px;
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.yellow-line {
+  width: 5px;
+  height: 30px;
+  background-color: #FFC107;
+  margin-right: 10px;
+}
+
+h2 {
+  margin: 0;
+  font-size: 2rem;
+  color: #333;
+  font-weight: bold;
+}
+
+p {
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: #555;
+}
+
+.who-we-are-image-container {
+  position: relative;
+  flex: 1;
+  max-width: 600px;
+}
+
+.who-we-are-image-container img {
+  width: 100%;
+  height: auto;
+  border-radius: 5px;
+}
+
+.yellow-box {
+  position: absolute;
+  bottom: 5%; /* Slightly above the bottom of the image */
+  right: -20%; /* Move the box outside the image to the left */
+  background-color: #FFC107;
+  color: #333;
+  padding: 1rem;
+  border-radius: 5px;
+  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+  max-width: 80%;
+  z-index: 10;
+}
+
+.yellow-box p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+/* Make the layout responsive */
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column;
+    text-align: center;
+  }
+  .text-container {
+    padding: 0 1rem;
+    margin-bottom: 2rem;
+  }
+}
+
+.content-container {
+  max-width: 800px;
+  margin: 40px auto;
+  padding: 20px;
+  background: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.header-title {
+  text-align: center;
+  font-size: 3.0rem;
+  color: black;
+  margin-bottom: 30px;
+}
+
+.principle-item {
+  margin-bottom: 30px;
+}
+
+.principle-header {
+  font-size: 1.2rem;
+  color: #FFC107;
+  margin-bottom: 10px;
+}
+
+.principle-text {
+  font-size: 1rem;
+  line-height: 1.8;
+  color: #555;
+}
+
+/* Card Styles */
+.card {
+    width: 18rem; /* Consistent card size */
+    background-color: #fff;
+    border: 2px solid #000;
+    border-radius: 10px;
+    text-align: center;
+    padding: 20px;
+    margin: auto; /* Centers the card horizontally */
+}
+
+.card-body .icon {
+    font-size: 2.5rem; /* Adjust icon size */
+    color: #ffd700; /* Yellow for icons */
+    margin-bottom: 15px;
+}
+
+.card-title {
+    font-size: 1.25rem;
+    font-weight: bold;
+    color: #000;
+    margin-bottom: 10px;
+}
+
+.card-text {
+    color: #333;
+    font-size: 0.9rem;
+}
+
+/* Custom Carousel Navigation Controls */
+.custom-nav-prev,
+.custom-nav-next {
+    top: 50%; /* Aligns vertically in the middle of the card */
+    transform: translateY(-50%); /* Centers it perfectly */
+    width: auto; /* Shrinks to fit the arrow */
+    height: auto;
+    z-index: 1000; /* Keeps controls above other elements */
+    position: absolute;
+    background: none; /* No background */
+    border: none; /* Removes borders */
+}
+
+.custom-nav-prev {
+    left: -2rem; /* Pushes the arrow to the left outside the card */
+}
+
+.custom-nav-next {
+    right: -2rem; /* Pushes the arrow to the right outside the card */
+}
+
+.custom-nav-prev-icon,
+.custom-nav-next-icon {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: solid #000; /* Black simple arrow */
+    border-width: 0 2px 2px 0;
+    background: none; /* Ensures no circle or fill */
+    box-shadow: none; /* Removes any lingering shadows */
+}
+
+.custom-nav-prev-icon {
+    transform: rotate(135deg); /* Points to the left */
+}
+
+.custom-nav-next-icon {
+    transform: rotate(-45deg); /* Points to the right */
+}
+
+
+.annual-report {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 40px;
+  background-color: #fff;
+  border: 1px solid #e0e0e0;
+  margin: 20px auto;
+  max-width: 1200px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.text-container {
+  width: 60%;
+  padding-right: 20px;
+}
+
+.text-container h3 {
+  font-size: 1.2em;
+  color: #888;
+  margin-bottom: 5px;
+}
+
+.text-container h1 {
+  font-size: 2.4em;
+  margin: 10px 0;
+  color: #222;
+}
+
+.text-container .date {
+  font-size: 1em;
+  color: #666;
+  margin-bottom: 20px;
+}
+
+.text-container p {
+  font-size: 1em;
+  color: #555;
+  line-height: 1.6;
+  margin-bottom: 15px;
+}
+
+
+.image-section {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  width: 35%;
+  position: relative;
+}
+
+.vertical-line {
+  width: 3px;
+  background-color: #ddd;
+  height: 100%;
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+.image-wrapper {
+  margin-left: 15px;
+  text-align: center;
+}
+
+.image-wrapper img {
+  max-width: 100%;
+  border: 1px solid #e0e0e0;
+  border-radius: 5px;
+}
+
+.image-wrapper p {
+  font-size: 0.9em;
+  color: #666;
+  margin-top: 10px;
+}
+
+</style>
+</head>
+<body>
+<!-- Navigation Section -->
+<nav class="navbar navbar-expand-lg fixed-top">
+  <!-- Top Black Bar -->
+  <div class="top-bar">
+      <div class="container d-flex justify-content-between align-items-center">
+          <!-- Crisis Alert -->
+          <span class="crisis-alert text-danger">
+              &#9888; <strong>Crisis watch:</strong> <a href="#" class="text-warning">Humanitarian crisis in Sudan</a>
+          </span>
+          <!-- Top Links with Social Media Icons -->
+          <div class="top-links d-flex align-items-center">
+              <a href="#" class="text-white">Log in</a> |
+              <a href="#" class="text-white">Careers</a> |
+              <a href="#" class="text-white">Volunteer</a> |
+              <a href="#" class="text-white">U.S./Global</a>
+              <!-- Social Media Icons -->
+              <div class="social-icons ml-3">
+                  <a href="#" class="text-white"><i class="fab fa-facebook-f"></i></a>
+                  <a href="#" class="text-white"><i class="fab fa-twitter"></i></a>
+                  <a href="#" class="text-white"><i class="fab fa-instagram"></i></a>
+                  <a href="#" class="text-white"><i class="fab fa-youtube"></i></a>
+                  <a href="#" class="text-white"><i class="fab fa-linkedin-in"></i></a>
+              </div>
+          </div>
+      </div>
+  </div>
+
+  <nav class="main-navbar">
+      <div class="container">
+          <!-- Link the logo to index.html -->
+          <a class="navbar-brand" href="index.html">
+              <img src="logo.png" alt="Logo">
+          </a>
+          <ul class="navbar-nav">
+              <!-- WHO WE ARE Dropdown -->
+              <li class="nav-item dropdown">
+                  <a class="nav-link dropdown-toggle" href="#" id="whoWeAreDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">WHO WE ARE</a>
+                  <ul class="dropdown-menu" aria-labelledby="whoWeAreDropdown">
+                      <li><a class="dropdown-item" href="missionvision.html">Mission & Vision</a></li>
+                      <li><a class="dropdown-item" href="leadership.html">Leadership</a></li>
+                  </ul>
+              </li>
+              <!-- WHAT WE DO Dropdown -->
+              <li class="nav-item dropdown">
+                  <a class="nav-link dropdown-toggle" href="#" id="whatWeDoDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">WHAT WE DO</a>
+                  <ul class="dropdown-menu" aria-labelledby="whatWeDoDropdown">
+                      <li><a class="dropdown-item" href="disasterpreparedness.html">Disaster Preparedness</a></li>
+                      <li><a class="dropdown-item" href="#">Community Reporting</a></li>
+                      <li><a class="dropdown-item" href="#">Emergency Contact</a></li>
+                      <li><a class="dropdown-item" href="#">Relief and Recovery</a></li>
+                      <li><a class="dropdown-item" href="#">Volunteer Network</a></li>
+                  </ul>
+              </li>
+              <!-- HOW TO HELP Dropdown -->
+              <li class="nav-item dropdown">
+                  <a class="nav-link dropdown-toggle" href="#" id="howToHelpDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">HOW TO HELP</a>
+                  <ul class="dropdown-menu" aria-labelledby="howToHelpDropdown">
+                      <li><a class="dropdown-item" href="#">Donate</a></li>
+                      <li><a class="dropdown-item" href="#">Start a Fundraising Campaign</a></li>
+                  </ul>
+              </li>
+                              <!-- TRAININGS AND CERTIFICATIONS Dropdown -->
+              <li class="nav-item dropdown">
+                  <a class="nav-link dropdown-toggle" href="#" id="trainingsDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">TRAININGS</a>
+                  <ul class="dropdown-menu" aria-labelledby="trainingsDropdown">
+                      <li><a class="dropdown-item" href="reponsetraining.html">Community Emergency Response Team</a></li>
+                      <li><a class="dropdown-item" href="cprtraining.html">First Aid and CPR</a></li>
+                      <li><a class="dropdown-item" href="disasterrisktraining.html">Disaster Risk Reduction and Management</a></li>
+                  </ul>
+              </li>
+
+
+              <!-- Search Icon -->
+              <li class="nav-item">
+                  <a class="search-icon">
+                      <i class="fas fa-search"></i>
+                  </a>
+              </li>
+              <!-- Donate Button -->
+              <li class="nav-item">
+                  <a href="donate.html" class="btn btn-donate-box">Donate</a>
+              </li>
+          </ul>
+      </div>
+  </nav>
+  </nav>
+
+    
+    <div>
+        <section id="disaster-preparedness" class="fullscreen-section">
+            <div class="image-container">
+                <img src="missionvisionheader.jpg" alt="Disaster Preparedness Image">
+            </div>
+            <div class="overlay-container">
+                <div class="text-content">
+                    <!-- Left Section -->
+                    <div class="text-left">
+                        <p class="subheading">Who We Are</p>
+                        <h1 class="main-heading">Our Mission and Vision</h1>
+                    </div>
+                    <!-- Right Section -->
+                    <div class="text-right">
+                        <p class="description">
+                            TulongSulongPH is dedicated to fostering disaster-resilient communities through proactive preparedness, immediate response, and sustainable recovery. 
+                            Guided by our mission to empower individuals and communities, we envision a future where everyone has the tools and knowledge to face disasters with confidence and strength. 
+                            As a foundation, we are deeply committed to creating inclusive solutions, promoting collaboration, and inspiring collective action to build a safer, more prepared society.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+
+    <section id="who-we-are" class="who-we-are-section">
+        <div class="container">
+          <div class="text-container">
+            <div class="title">
+              <span class="yellow-line"></span>
+              <h2>Who We Are</h2>
+            </div>
+            <p>
+              TulongSulongPH is a foundation dedicated to empowering communities in the Philippines.
+              We focus on disaster preparedness, response, and recovery, ensuring that individuals 
+              have the tools and knowledge to face emergencies with resilience. Through collaborative 
+              efforts and innovative solutions, we strive to build a safer, more prepared society.
+            </p>
+          </div>
+          <div class="who-we-are-image-container">
+            <img src="missionheader.jpg" alt="Who We Are">
+            <div class="yellow-box">
+              <p>
+                Since our inception, TulongSulongPH has been at the forefront of providing innovative 
+                and community-driven solutions to enhance disaster readiness and recovery efforts.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    
+      <div class="container py-5">
+        <h1 class="text-center mb-4">How We Make a Difference</h1>
+        <p class="text-center">Everything we do depends on the power of community and collaboration.</p>
+
+        <!-- Bootstrap Carousel -->
+        <div id="tulongSulongCarousel" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-inner">
+                <!-- Card 1 -->
+                <div class="carousel-item active">
+                    <div class="card mx-auto">
+                        <div class="card-body">
+                            <div class="icon">
+                                <i class="fas fa-chalkboard-teacher"></i>
+                            </div>
+                            <h5 class="card-title">Volunteer Training</h5>
+                            <p class="card-text">Empowering individuals with life-saving skills to help others in need.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="carousel-item">
+                    <div class="card mx-auto">
+                        <div class="card-body">
+                            <div class="icon">
+                                <i class="fas fa-dog"></i>
+                            </div>
+                            <h5 class="card-title">Aid for Veterans</h5>
+                            <p class="card-text">Providing critical services and support for those who served.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="carousel-item">
+                    <div class="card mx-auto">
+                        <div class="card-body">
+                            <div class="icon">
+                                <i class="fas fa-hands-helping"></i>
+                            </div>
+                            <h5 class="card-title">Support for Communities</h5>
+                            <p class="card-text">Helping rebuild and strengthen communities during crises.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="carousel-item">
+                    <div class="card mx-auto">
+                        <div class="card-body">
+                            <div class="icon">
+                                <i class="fas fa-school"></i>
+                            </div>
+                            <h5 class="card-title">Educational Outreach</h5>
+                            <p class="card-text">Delivering access to education and essential resources.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="carousel-item">
+                    <div class="card mx-auto">
+                        <div class="card-body">
+                            <div class="icon">
+                                <i class="fas fa-apple-alt"></i>
+                            </div>
+                            <h5 class="card-title">Emergency Relief</h5>
+                            <p class="card-text">Distributing food, water, and supplies during emergencies.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        <!-- Custom Carousel Controls -->
+<button class="custom-nav-prev" type="button" data-bs-target="#customTulongSulongCarousel" data-bs-slide="prev">
+  <span class="custom-nav-prev-icon" aria-hidden="true"></span>
+  <span class="visually-hidden">Previous</span>
+</button>
+<button class="custom-nav-next" type="button" data-bs-target="#customTulongSulongCarousel" data-bs-slide="next">
+  <span class="custom-nav-next-icon" aria-hidden="true"></span>
+  <span class="visually-hidden">Next</span>
+</button>
+        </div>
+    </div>
+
+    <div class="content-container">
+      <h1 class="header-title">Core Principles of TulongSulongPH</h1>
+      <div class="principle-item">
+        <h2 class="principle-header">Preparedness for All</h2>
+        <p class="principle-text">
+          We believe in empowering communities through proactive education, accessible resources, and actionable plans to minimize risks during emergencies.
+        </p>
+      </div>
+      <div class="principle-item">
+        <h2 class="principle-header">Reliable Communication</h2>
+        <p class="principle-text">
+          Ensuring that essential emergency information reaches those in need is at the heart of our mission. Transparency and accessibility guide our efforts.
+        </p>
+      </div>
+      <div class="principle-item">
+        <h2 class="principle-header">Community Collaboration</h2>
+        <p class="principle-text">
+          By fostering unity and encouraging collective action, we enable communities to respond more effectively to disasters and challenges.
+        </p>
+      </div>
+      <div class="principle-item">
+        <h2 class="principle-header">Compassionate Support</h2>
+        <p class="principle-text">
+          Guided by empathy, we provide timely assistance for relief and recovery, ensuring no one is left behind in times of need.
+        </p>
+      </div>
+      <div class="principle-item">
+        <h2 class="principle-header">Volunteer Spirit</h2>
+        <p class="principle-text">
+          Our initiatives are powered by the dedication of volunteers who embody the spirit of service and solidarity in every project.
+        </p>
+      </div>
+    </div>
+      
+    <section class="annual-report">
+      <div class="text-container">
+        <h3>Report</h3>
+        <h1>2023 Annual Impact Report</h1>
+        <p class="date">December 7, 2024</p>
+        <p>
+          In 2023, Tulong Sulong PH supported over 500,000 Filipinos across various communities, providing essential aid including food packs, livelihood programs, disaster response, and educational resources. The organization responded to critical emergencies caused by typhoons and floods, ensuring relief for the most vulnerable.
+        </p>
+        <p>
+          Through your continued support, Tulong Sulong PH empowered communities by launching sustainable livelihood projects, scholarship programs for underprivileged youth, and health outreach initiatives. This report highlights the transformative stories of the people whose lives have been changed and shares insights into the organization's financial impact and operational milestones.
+        </p>
+      </div>
+      <div class="image-section">
+        <div class="vertical-line"></div>
+        <div class="image-wrapper">
+          <img src="./mission2.jpg" alt="Tulong Sulong PH 2023 Annual Report">
+          <p>Tulong Sulong PH: 2023 Annual Impact Report</p>
+        </div>
+      </div>
+    </section>
+    
+      
+<!-- Bootstrap JS -->
+
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+
+</body>
+</html>

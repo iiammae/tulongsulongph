@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Become a Volunteer</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Add Bootstrap CDN in the <head> section of your HTML -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome CDN link -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+
+    <style>
+        /* Hero Volunteer Section */
+        .hero-section {
+            background: url('volunteerbg.jpg') no-repeat center/cover;
+            color: white;
+            text-align: center;
+            padding: 200px 20px;
+            background-size: cover;
+            background-position: center;
+            margin-top: 70px; /* Prevent navbar from overlapping */
+        }
+
+        .hero-section .container {
+            max-width: 800px;
+            margin: auto;
+        }
+
+        .hero-section h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .hero-section p {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+        }
+
+        .hero-section .btn-primary {
+            background-color: #ff9800; /* Orange */
+            color: white;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 25px;
+            font-size: 1rem;
+            transition: background 0.3s ease;
+        }
+
+        .hero-section .btn-primary:hover {
+            background-color: #ff9800; /* Blue on hover */
+        }
+/* Urgent Need Section */
+.urgent-need {
+    padding: 60px 20px;
+    background-color: white;
+    text-align: left; /* Aligns all content to the left */
+}
+
+.urgent-need h2 {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    color: black; /* Heading text color */
+    position: relative; /* Required for positioning the pseudo-element */
+    display: inline-block; /* Keeps the heading inline for proper alignment */
+}
+
+.urgent-need h2::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -15px; /* Distance from the text */
+    width: 5px; /* Thickness of the line */
+    height: 100%; /* Matches heading height */
+    background-color: rgb(255, 166, 0); /* Yellow line color */
+}
+
+/* Subheading paragraph */
+.urgent-need p {
+    font-size: 1.2rem;
+    margin-bottom: 40px;
+    color: #333;
+    text-align: left; /* Align text to the left */
+}
+
+/* Grid Container */
+.urgent-grid {
+    display: flex;
+    justify-content: flex-start; /* Align grid items to the left */
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+/* Grid Item */
+.urgent-item {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    width: 350px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.urgent-item:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+/* Item Image */
+.urgent-item img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+/* Item Title */
+.urgent-item h3 {
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+    color: black; /* Title text color */
+}
+
+/* Item Text */
+.urgent-item p {
+    font-size: 1rem;
+    color: #555;
+    margin-bottom: 20px;
+}
+
+/* Apply Button */
+.urgent-item .btn-apply-now {
+    background-color: rgb(255, 166, 0); /* Orange button */
+    color: white;
+    padding: 12px 25px;
+    text-decoration: none;
+    border-radius: 25px;
+    font-size: 1rem;
+    transition: background 0.3s ease;
+}
+
+.urgent-item .btn-apply-now:hover {
+    background-color: rgb(255, 153, 0); /* Darker orange on hover */
+}
+
+
+      /* How to Help Section */
+.how-to-help {
+    padding: 60px 20px;
+    background-color: #fff;
+    text-align: left; /* Aligns all content to the left */
+}
+
+.how-to-help h2 {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    color: black; /* Heading text color */
+    position: relative; /* Required for positioning the pseudo-element */
+    display: inline-block; /* Keeps the heading inline for proper alignment */
+}
+
+.how-to-help h2::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -15px; /* Distance from the text */
+    width: 5px; /* Thickness of the line */
+    height: 100%; /* Matches heading height */
+    background-color: rgb(255, 166, 0); /* Yellow line color */
+}
+
+.how-to-help p {
+    font-size: 1.2rem;
+    margin-bottom: 40px;
+    color: #333;
+    text-align: left; /* Aligns paragraph text to the left */
+}
+
+.steps {
+    display: flex;
+    justify-content: center; /* Center horizontally */
+    align-items: stretch; /* Ensures all cards are the same height */
+    gap: 20px; /* Space between cards */
+    flex-wrap: wrap; /* Allows wrapping to the next line if necessary */
+}
+
+.step {
+    background: #f1f1f1;
+    padding: 20px;
+    border-radius: 10px;
+    width: 250px; /* Fixed width for uniform size */
+    min-height: 300px; /* Ensures uniform height */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    text-align: center; /* Centers text inside the card */
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.step:hover {
+    background-color: rgb(251, 226, 181); /* Yellow background on hover */
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2); /* Adds a deeper shadow */
+}
+
+.step h3 {
+    font-size: 1.2rem;
+    color: #ff9800; /* Orange heading text */
+    margin-bottom: 10px;
+}
+
+.step p {
+    font-size: 1rem;
+    color: #555;
+}
+
+
+        /* Footer */
+        .footer {
+            background-color: black; /* Blue */
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .footer p {
+            margin: 0;
+            font-size: 1rem;
+        }
+    </style>
+</head>
+<body>
+   <!-- Navigation Section -->
+<nav class="navbar navbar-expand-lg fixed-top">
+    <!-- Top Black Bar -->
+    <div class="top-bar">
+        <div class="container d-flex justify-content-between align-items-center">
+            <!-- Crisis Alert -->
+            <span class="crisis-alert text-danger">
+                &#9888; <strong>Crisis watch:</strong> <a href="#" class="text-warning">Humanitarian crisis in Sudan</a>
+            </span>
+            <!-- Top Links with Social Media Icons -->
+            <div class="top-links d-flex align-items-center">
+                <a href="#" class="text-white">Log in</a> |
+                <a href="#" class="text-white">Careers</a> |
+                <a href="#" class="text-white">Volunteer</a> |
+                <a href="#" class="text-white">U.S./Global</a>
+                <!-- Social Media Icons -->
+                <div class="social-icons ml-3">
+                    <a href="#" class="text-white"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="text-white"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="text-white"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="text-white"><i class="fab fa-youtube"></i></a>
+                    <a href="#" class="text-white"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <nav class="main-navbar">
+        <div class="container">
+            <!-- Link the logo to index.html -->
+            <a class="navbar-brand" href="index.html">
+                <img src="logo.png" alt="Logo">
+            </a>
+            <ul class="navbar-nav">
+                <!-- WHO WE ARE Dropdown -->
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="whoWeAreDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">WHO WE ARE</a>
+                    <ul class="dropdown-menu" aria-labelledby="whoWeAreDropdown">
+                        <li><a class="dropdown-item" href="#">Mission & Vision</a></li>
+                        <li><a class="dropdown-item" href="#">Leadership</a></li>
+                        <li><a class="dropdown-item" href="#">Celebrity & Entertainment Partnerships</a></li>
+                        <li><a class="dropdown-item" href="#">Diversity,Equality,Inclusions</a></li>
+                    </ul>
+                </li>
+                <!-- WHAT WE DO Dropdown -->
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="whatWeDoDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">WHAT WE DO</a>
+                    <ul class="dropdown-menu" aria-labelledby="whatWeDoDropdown">
+                        <li><a class="dropdown-item" href="#">Disaster Preparedness</a></li>
+                        <li><a class="dropdown-item" href="#">Community Reporting</a></li>
+                        <li><a class="dropdown-item" href="#">Emergency Contact</a></li>
+                        <li><a class="dropdown-item" href="#">Relief and Recovery</a></li>
+                        <li><a class="dropdown-item" href="#">Volunteer Network</a></li>
+                    </ul>
+                </li>
+                <!-- HOW TO HELP Dropdown -->
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="howToHelpDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">HOW TO HELP</a>
+                    <ul class="dropdown-menu" aria-labelledby="howToHelpDropdown">
+                        <li><a class="dropdown-item" href="#">Donate</a></li>
+                        <li><a class="dropdown-item" href="#">Start a Fundraising Campaign</a></li>
+                    </ul>
+                </li>
+                                <!-- TRAININGS AND CERTIFICATIONS Dropdown -->
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="trainingsDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">TRAININGS AND CERTIFICATIONS</a>
+                    <ul class="dropdown-menu" aria-labelledby="trainingsDropdown">
+                        <li><a class="dropdown-item" href="#">Community Emergency Response Team</a></li>
+                        <li><a class="dropdown-item" href="#">First Aid and CPR</a></li>
+                        <li><a class="dropdown-item" href="#">Disaster Risk Reduction and Management</a></li>
+                        <li><a class="dropdown-item" href="#">Fire Safety and Evacuation</a></li>
+                    </ul>
+                </li>
+
+
+                <!-- Search Icon -->
+                <li class="nav-item">
+                    <a class="search-icon">
+                        <i class="fas fa-search"></i>
+                    </a>
+                </li>
+                <!-- Donate Button -->
+                <li class="nav-item">
+                    <a href="donate.html" class="btn btn-donate-box">Donate</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+    </nav>
+
+    <header class="hero-section">
+        <div class="container">
+            <h1>Join Us as a Volunteer</h1>
+            <p>Your community needs you! Make a difference today by volunteering in critical roles.</p>
+            <a href="#how-to-help" class="btn-primary">Get Involved</a>
+        </div>
+    </header>
+
+    <section class="urgent-need">
+        <div class="container">
+            <h2>Urgent Need for Volunteers</h2>
+            <p>Right now, we are seeking compassionate individuals to fill vital roles in our disaster response efforts, health education programs, and community outreach initiatives.</p>
+            <div class="urgent-grid">
+                <div class="urgent-item">
+                    <img src="volunteer1.jpg" alt="Disaster Response">
+                    <h3>Disaster Action Team (DAT)</h3>
+                    <p>Every day people are forced from their homes by disaster. Help us deliver life-saving assistance.</p>
+                    <a href="#apply-now" class="btn-apply-now">Apply Now</a>
+                </div>
+                <div class="urgent-item">
+                    <img src="volunteer2.jpg" alt="Health Education">
+                    <h3>Health Education Volunteers</h3>
+                    <p>Join our health team and spread awareness about hygiene, disease prevention, and first aid.</p>
+                    <a href="#apply-now" class="btn-apply-now">Apply Now</a>
+                </div>
+                <div class="urgent-item">
+                    <img src="volunteer3.jpg" alt="Community Outreach">
+                    <h3>Community Outreach Volunteers</h3>
+                    <p>Assist in distributing vital resources to those in need and help build stronger communities.</p>
+                    <a href="#apply-now" class="btn-apply-now">Apply Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="how-to-help" id="how-to-help">
+        <div class="container">
+            <h2>How You Can Help</h2>
+            <div class="steps">
+                <div class="step">
+                    <h3>Step 1: Sign Up</h3>
+                    <p>Fill out the online form to start your volunteering journey with us.</p>
+                </div>
+                <div class="step">
+                    <h3>Step 2: Get Trained</h3>
+                    <p>Receive the necessary training and resources to get started in your role.</p>
+                </div>
+                <div class="step">
+                    <h3>Step 3: Start Volunteering</h3>
+                    <p>Take part in projects, assist with relief efforts, and make a difference in your community.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+ <footer class="bg-dark text-white py-4">
+    <div class="container text-center">
+        <p>&copy; 2024 Foundation - All Rights Reserved</p>
+    </div>
+</footer>
+
+    <!-- Bootstrap JS and dependencies -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.1/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

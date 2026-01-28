@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Foundation Website</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome CDN link -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+    <style>
+          
+/* Fullscreen Section */
+.fullscreen-section {
+  position: relative;
+  width: 100%;
+  height: 100vh; /* Fullscreen height */
+  overflow: hidden;
+  background-color: #000; /* Black background for fullscreen */
+}
+
+.image-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+}
+
+/* Overlay Section */
+.overlay-container {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background-color: black; /* Yellow background */
+  color: #000; /* Black text */
+  padding: 40px;
+  z-index: 2; /* Appears above the image */
+  display: flex;
+  justify-content: center; /* Center content horizontally */
+  align-items: center; /* Center content vertically */
+}
+
+.text-content {
+  display: flex;
+  justify-content: space-between; /* Separate left and right sections */
+  align-items: center; /* Align content in the middle vertically */
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Left Section */
+.text-left {
+  flex: 1;
+  text-align: left;
+}
+
+.subheading {
+  font-size: 1.5rem;
+  color:  rgb(255, 166, 0); /* White subheading text */
+  text-transform: uppercase;
+  margin-bottom: 15px;
+}
+
+.main-heading {
+  font-size: 3.5rem; /* Larger heading size */
+  font-weight: bold;
+  margin-bottom: 20px;
+  line-height: 1.2;
+  color: #fff; /* White main heading text */
+}
+
+/* Right Section */
+.text-right {
+  flex: 1;
+  padding-left: 40px; /* Adds space between left and right sections */
+}
+
+.description {
+  font-size: 1.2rem;
+  line-height: 1.8;
+  color: #fff; /* White description text */
+  text-align: justify;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .text-content {
+    flex-direction: column; /* Stack left and right sections vertically */
+    align-items: center;
+    text-align: center; /* Center-align text for smaller screens */
+  }
+
+  .text-left,
+  .text-right {
+    flex: unset;
+    padding: 0;
+    margin-bottom: 20px; /* Add space between sections */
+  }
+
+  .main-heading {
+    font-size: 2.5rem;
+  }
+
+  .description {
+    font-size: 1rem;
+  }
+}
+
+
+/* General Styling for Guides Section */
+.guides-section .container {
+    padding: 20px;
+}
+
+.guides-section .card {
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.guides-section .card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+/* Card Image Styling */
+.guides-section .card-img-top {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+/* Card Body Styling */
+.guides-section .card-body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0;
+    height: 80px; /* Controls the height of the button section */
+}
+
+/* Button Styling */
+.guides-section .btn {
+    margin-top: 15px;
+    border-radius: 5px;
+    width: 100%; /* Full width button */
+    text-align: center;
+    padding: 10px;
+    background-color: rgb(255, 166, 0); /* Set all buttons to red */
+    color: white;
+    border: none; /* Remove border */
+}
+
+/* Button Hover Effect */
+.guides-section .btn:hover {
+    background-color: rgb(255, 166, 0); /* Darker red for hover effect */
+    transform: scale(1.05); /* Optional: Slightly enlarge the button on hover */
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 767px) {
+    .guides-section .row {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .guides-section .col-md-4 {
+        width: 100%; /* Full width on small screens */
+        margin-bottom: 20px; /* Space between cards */
+    }
+
+    .guides-section .card-body {
+        height: auto; /* Adjust height for mobile view */
+    }
+}
+
+
+/* Hover Effects for Interactivity */
+.section .card:hover {
+    transform: scale(1.02);
+    transition: transform 0.2s ease-in-out;
+}
+
+#emergency-kit {
+    padding: 50px 20px;
+}
+
+
+.kit-list {
+    perspective: 1000px; /* Adds depth for 3D flip */
+}
+
+.kit-list .kit-card {
+    background-color: transparent; /* Transparent background */
+    border: 2px solid #ddd; /* Light gray border for all cards */
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    transition: transform 0.6s cubic-bezier(0.25, 0.45, 0.45, 0.95), box-shadow 0.3s ease;
+    transform-style: preserve-3d; /* Needed for the 3D effect */
+    height: 250px;
+    position: relative;
+}
+
+/* Remove background color for all kit cards and just use borders */
+.kit-card:hover {
+    transform: rotateY(180deg);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+/* Front and back of the card */
+.kit-card .kit-card-front, .kit-card .kit-card-back {
+    backface-visibility: hidden; /* Hide the back when flipped */
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 10px;
+}
+
+.kit-card .kit-card-front {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    border: 2px solid  rgb(255, 166, 0); /* Blue border for the front */
+}
+
+.kit-card .kit-card-back {
+    background-color: #fff;
+    color: #333;
+    transform: rotateY(180deg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+/* Icon Styling - change all icons to black */
+.kit-icon {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    color: black; /* Black color for all icons */
+}
+
+.kit-card h5 {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #333; /* Dark color for text */
+}
+
+.kit-card p {
+    font-size: 0.9rem;
+    color: #333; /* Dark color for text */
+}
+
+@media (max-width: 767px) {
+    #emergency-kit {
+        padding: 30px 10px;
+    }
+
+    #emergency-kit h2 {
+        font-size: 1.8rem;
+    }
+
+    .kit-list .kit-card {
+        padding: 15px;
+        height: 220px;
+    }
+}
+
+/* Evacuation Plans Section */
+#evacuation-plans {
+    background: white; /* Light red background for a red theme */
+    padding: 50px 0;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* Section Title */
+#evacuation-plans .section-title {
+    font-size: 2.5rem;
+    color: #1e40af; /* Red color for the title */
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+/* Disaster Types Container */
+.disaster-types {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    justify-content: center;
+}
+
+/* Individual Disaster Type */
+.disaster-type {
+    background-color: #ffffff; /* White background for each disaster type */
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    width: 280px;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+}
+
+/* Hover Effect for Disaster Type */
+.disaster-type:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    background-color: #ffcccc; /* Light red background on hover */
+}
+
+/* Disaster Type Title */
+.disaster-type h3 {
+    font-size: 1.8rem;
+    color:  rgb(255, 166, 0); /* Darker red for titles */
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+/* Disaster Type Description */
+.disaster-type p {
+    font-size: 1.1rem;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+/* List Styling for Disaster Steps */
+.disaster-type ul {
+    list-style-type: none;
+    padding: 0;
+    font-size: 1rem;
+    color: #333;
+}
+
+.disaster-type ul li {
+    margin: 10px 0;
+    padding-left: 20px;
+    text-align: left;
+    position: relative;
+}
+
+/* Red Bullet Points for Steps */
+.disaster-type ul li::before {
+    content: '\2022';
+    color: black; /* Red bullet points */
+    position: absolute;
+    left: 0;
+    font-size: 1.5rem;
+    top: 2px;
+}
+
+/* Icons Styling */
+.fas {
+    font-size: 2.5rem;
+    color: black; /* Red icons */
+    margin-bottom: 15px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .disaster-types {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .disaster-type {
+        width: 90%;
+        margin-bottom: 30px;
+    }
+}
+
+
+/* Hazard Map and Evacuation Centers Section Styling */
+#resources {
+    padding: 60px 0;
+
+}
+
+/* Section Header Styling */
+#resources .resources-header h2 {
+    font-size: 2.8rem;
+    color: #1e3a8a; /* Darker blue for a more striking header */
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+#resources .resources-header p {
+    font-size: 1.2rem;
+    color: #4b5563; /* Darker gray for better readability */
+    text-align: center;
+    margin-top: 10px;
+    line-height: 1.6;
+}
+
+/* Grid Layout for Resources */
+.resources-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); /* More flexible grid */
+    gap: 40px;
+    padding: 0 30px;
+    transition: transform 0.3s ease-out; /* Smooth transition when grid changes */
+}
+
+/* Resource Card Styling */
+.resource-card {
+    text-align: center;
+    background-color: #ffffff;
+    padding: 35px 25px;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1); /* Stronger shadow for depth */
+    transition: transform 0.3s, box-shadow 0.3s, background-color 0.3s ease-in-out;
+    position: relative;
+}
+
+/* Hover effects on Resource Cards */
+.resource-card:hover {
+    transform: translateY(-10px); /* Slight upward movement for emphasis */
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15); /* Increased shadow intensity */
+    background-color: #f0f4f8; /* Light background color shift on hover */
+}
+
+/* Circular Icon with Gradient Background */
+.resource-icon-circle {
+    width: 90px;
+    height: 90px;
+    margin: 0 auto 20px;
+    background: linear-gradient(135deg,  rgb(255, 166, 0),  rgb(240, 193, 108)); /* Gradient effect */
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2); /* Added shadow for the icon */
+}
+
+.resource-icon-circle img {
+    width: 45px;
+    height: 45px;
+}
+
+/* Resource Card Title and Button Styling */
+.resource-card h3 {
+    font-size: 1.4rem;
+    color: black; /* Slightly darker blue for better contrast */
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+.resource-card p {
+    font-size: 1.1rem;
+    color: #4b5563;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.resource-card .btn {
+    margin-top: 15px;
+    color: black;
+    background-color: rgb(255, 166, 0); /* Brighter blue */
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    text-decoration: none;
+    transition: background-color 0.3s ease-in-out, transform 0.3s ease-in-out;
+    cursor: pointer;
+}
+
+/* Hover Effects for the Button */
+.resource-card .btn:hover {
+    background-color:  rgb(255, 166, 0);
+    transform: translateY(-2px); /* Slight lift on hover */
+}
+
+.resource-card .btn:active {
+    transform: translateY(1px); /* Slight downward movement on click */
+}
+
+/* Animated Fade-In Effect for Resources */
+.resources-grid {
+    opacity: 0;
+    animation: fadeIn 1s ease-in-out forwards;
+    animation-delay: 0.5s;
+}
+
+
+/* General Styling for Section Titles */
+.section-title {
+    padding: 20px 15px;
+    margin-bottom: 30px;
+    border-left: 6px solid #f1c40f; /* Yellow border for emphasis */
+    background-color: #ffffff; /* Optional: Light background for contrast */
+}
+
+.section-title h2 {
+    font-size: 2.2rem; /* Adjust font size */
+    font-weight: bold; /* Bold for prominence */
+    margin: 0 0 10px 0; /* Spacing below the title */
+    color: #000; /* Black text for titles */
+    text-align: left; /* Left-aligned text */
+}
+
+.section-title p {
+    font-size: 1.2rem; /* Slightly larger for readability */
+    line-height: 1.6; /* Spaced-out lines */
+    color: #555; /* Dark gray for better contrast */
+    margin: 0; /* No extra margins */
+    text-align: left; /* Align text to the left */
+}
+
+    </style>
+</head>
+<body>
+<!-- Navigation Section -->
+<nav class="navbar navbar-expand-lg fixed-top">
+    <!-- Top Black Bar -->
+    <div class="top-bar">
+        <div class="container d-flex justify-content-between align-items-center">
+            <!-- Crisis Alert -->
+            <span class="crisis-alert text-danger">
+                &#9888; <strong>Crisis watch:</strong> <a href="#" class="text-warning">Humanitarian crisis in Sudan</a>
+            </span>
+            <!-- Top Links with Social Media Icons -->
+            <div class="top-links d-flex align-items-center">
+                <a href="#" class="text-white">Log in</a> |
+                <a href="#" class="text-white">Careers</a> |
+                <a href="#" class="text-white">Volunteer</a> |
+                <a href="#" class="text-white">U.S./Global</a>
+                <!-- Social Media Icons -->
+                <div class="social-icons ml-3">
+                    <a href="#" class="text-white"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="text-white"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="text-white"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="text-white"><i class="fab fa-youtube"></i></a>
+                    <a href="#" class="text-white"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <nav class="main-navbar">
+        <div class="container">
+            <!-- Link the logo to index.html -->
+            <a class="navbar-brand" href="index.html">
+                <img src="logo.png" alt="Logo">
+            </a>
+            <ul class="navbar-nav">
+                <!-- WHO WE ARE Dropdown -->
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="whoWeAreDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">WHO WE ARE</a>
+                    <ul class="dropdown-menu" aria-labelledby="whoWeAreDropdown">
+                        <li><a class="dropdown-item" href="missionvision.html">Mission & Vision</a></li>
+                        <li><a class="dropdown-item" href="leadership.html">Leadership</a></li>
+                    </ul>
+                </li>
+                <!-- WHAT WE DO Dropdown -->
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="whatWeDoDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">WHAT WE DO</a>
+                    <ul class="dropdown-menu" aria-labelledby="whatWeDoDropdown">
+                        <li><a class="dropdown-item" href="disasterpreparedness.html">Disaster Preparedness</a></li>
+                        <li><a class="dropdown-item" href="#">Community Reporting</a></li>
+                        <li><a class="dropdown-item" href="#">Emergency Contact</a></li>
+                        <li><a class="dropdown-item" href="#">Relief and Recovery</a></li>
+                        <li><a class="dropdown-item" href="#">Volunteer Network</a></li>
+                    </ul>
+                </li>
+                <!-- HOW TO HELP Dropdown -->
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="howToHelpDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">HOW TO HELP</a>
+                    <ul class="dropdown-menu" aria-labelledby="howToHelpDropdown">
+                        <li><a class="dropdown-item" href="#">Donate</a></li>
+                        <li><a class="dropdown-item" href="#">Start a Fundraising Campaign</a></li>
+                    </ul>
+                </li>
+                                <!-- TRAININGS AND CERTIFICATIONS Dropdown -->
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="trainingsDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">TRAININGS</a>
+                    <ul class="dropdown-menu" aria-labelledby="trainingsDropdown">
+                        <li><a class="dropdown-item" href="reponsetraining.html">Community Emergency Response Team</a></li>
+                        <li><a class="dropdown-item" href="cprtraining.html">First Aid and CPR</a></li>
+                        <li><a class="dropdown-item" href="disasterrisktraining.html">Disaster Risk Reduction and Management</a></li>
+                    </ul>
+                </li>
+
+
+                <!-- Search Icon -->
+                <li class="nav-item">
+                    <a class="search-icon">
+                        <i class="fas fa-search"></i>
+                    </a>
+                </li>
+                <!-- Donate Button -->
+                <li class="nav-item">
+                    <a href="donate.html" class="btn btn-donate-box">Donate</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+    </nav>
+
+    <div>
+   <section id="disaster-preparedness" class="fullscreen-section">
+    <div class="image-container">
+      <img src="disasterpreparedness.jpg" alt="Disaster Preparedness Image">
+    </div>
+    <div class="overlay-container">
+      <div class="text-content">
+        <!-- Left Section -->
+        <div class="text-left">
+          <p class="subheading">Disaster Preparedness</p>
+          <h1 class="main-heading">Building Resilience for Emergencies</h1>
+        </div>
+        <!-- Right Section -->
+        <div class="text-right">
+          <p class="description">
+            Disaster preparedness equips communities with the tools, knowledge, and resources needed to respond effectively to emergencies. 
+            By fostering awareness and creating action plans, we can minimize risks, safeguard lives, and ensure recovery from unforeseen crises. 
+            Together, we can build a safer, more resilient future.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+
+
+  <section id="guides-section" class="container py-5">
+    <div class="section-title">
+        <h2>Guides and Tutorials</h2>
+        <p>Explore resources to help you prepare for any emergency.</p>
+    </div>
+    <div class="row">
+        <!-- Add your guide cards here -->
+    </div>
+  <!-- Guides and Tutorials Section -->
+  <section class="guides-section">
+    <div class="container">
+        <div class="row">
+            <!-- Earthquake Card -->
+            <div class="col-md-4">
+                <div class="card">
+                    <img src="earthquakepic.jpg" class="card-img-top" alt="Earthquake Image">
+                    <div class="card-body">
+                        <!-- Updated href to link to the Earthquake Safety Tips page -->
+                        <a href="earthquakesafetytips.html" class="btn btn-danger">Earthquake Safety Tips</a>
+                    </div>
+                </div>
+            </div>
+
+                    <!-- Typhoon Card -->
+        <div class="col-md-4">
+            <div class="card">
+                <img src="typhoonpic.jpg" class="card-img-top" alt="Typhoon Image">
+                <div class="card-body">
+                    <a href="typhoonsafetytips.html" class="btn btn-primary">Typhoon Safety Tips</a>
+                </div>
+            </div>
+        </div>
+
+
+            <!-- Volcanic Eruption Card -->
+            <div class="col-md-4">
+                <div class="card">
+                    <img src="volcanicpic.jpg" class="card-img-top" alt="Volcano Image">
+                    <div class="card-body">
+                        <a href="volcaniceruption.html" class="btn btn-primary">Volcanic Eruption Safety Tips</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="emergency" class="container py-5">
+    <div class="section-title">
+        <h2>Emergency Kit and Checklist</h2>
+        <p>Learn what essentials to pack in your emergency kit.</p>
+    </div>
+    <div class="row">
+        <!-- Add your guide cards here -->
+    </div>
+    <div class="kit-list row justify-content-center">
+        <!-- Water -->
+        <div class="col-md-4 col-lg-3 mb-4">
+            <div class="kit-card water">
+                <div class="kit-card-front">
+                    <div class="kit-icon">💧</div>
+                    <h5>Water</h5>
+                    <p>One gallon per person per day for at least three days.</p>
+                </div>
+                <div class="kit-card-back">
+                    <h5>Water Details</h5>
+                    <p>Ensure you have a clean water source and consider water purification methods.</p>
+                </div>
+            </div>
+        </div>
+        <!-- Non-perishable Food -->
+        <div class="col-md-4 col-lg-3 mb-4">
+            <div class="kit-card food">
+                <div class="kit-card-front">
+                    <div class="kit-icon">🍲</div>
+                    <h5>Non-perishable Food</h5>
+                    <p>Three-day supply of ready-to-eat food items.</p>
+                </div>
+                <div class="kit-card-back">
+                    <h5>Food Details</h5>
+                    <p>Include canned food, granola bars, and other non-perishable items.</p>
+                </div>
+            </div>
+        </div>
+        <!-- Radio -->
+        <div class="col-md-4 col-lg-3 mb-4">
+            <div class="kit-card radio">
+                <div class="kit-card-front">
+                    <div class="kit-icon">📻</div>
+                    <h5>Radio</h5>
+                    <p>Battery-powered or hand-crank radio for updates.</p>
+                </div>
+                <div class="kit-card-back">
+                    <h5>Radio Details</h5>
+                    <p>Ensure it's capable of receiving emergency broadcast channels.</p>
+                </div>
+            </div>
+        </div>
+        <!-- Flashlight -->
+        <div class="col-md-4 col-lg-3 mb-4">
+            <div class="kit-card flashlight">
+                <div class="kit-card-front">
+                    <div class="kit-icon">🔦</div>
+                    <h5>Flashlight</h5>
+                    <p>Include extra batteries to stay prepared.</p>
+                </div>
+                <div class="kit-card-back">
+                    <h5>Flashlight Details</h5>
+                    <p>Choose a waterproof and high-lumen flashlight for better visibility.</p>
+                </div>
+            </div>
+        </div>
+        <!-- First Aid Kit -->
+        <div class="col-md-4 col-lg-3 mb-4">
+            <div class="kit-card first-aid">
+                <div class="kit-card-front">
+                    <div class="kit-icon">🚑</div>
+                    <h5>First Aid Kit</h5>
+                    <p>Basic supplies to treat minor injuries.</p>
+                </div>
+                <div class="kit-card-back">
+                    <h5>First Aid Details</h5>
+                    <p>Ensure you have bandages, antiseptics, and pain relievers.</p>
+                </div>
+            </div>
+        </div>
+        <!-- Medications -->
+        <div class="col-md-4 col-lg-3 mb-4">
+            <div class="kit-card medications">
+                <div class="kit-card-front">
+                    <div class="kit-icon">💊</div>
+                    <h5>Medications</h5>
+                    <p>Personal medications and essential medical supplies.</p>
+                </div>
+                <div class="kit-card-back">
+                    <h5>Medications Details</h5>
+                    <p>Include prescribed medications, pain relievers, and any other necessary items.</p>
+                </div>
+            </div>
+        </div>
+        <!-- Multi-purpose Tool -->
+        <div class="col-md-4 col-lg-3 mb-4">
+            <div class="kit-card tool">
+                <div class="kit-card-front">
+                    <div class="kit-icon">🛠️</div>
+                    <h5>Multi-purpose Tool</h5>
+                    <p>Useful for a variety of emergency tasks.</p>
+                </div>
+                <div class="kit-card-back">
+                    <h5>Tool Details</h5>
+                    <p>Ensure your multi-tool includes a knife, pliers, screwdriver, etc.</p>
+                </div>
+            </div>
+        </div>
+        <!-- Hygiene Items -->
+        <div class="col-md-4 col-lg-3 mb-4">
+            <div class="kit-card hygiene">
+                <div class="kit-card-front">
+                    <div class="kit-icon">🧴</div>
+                    <h5>Hygiene Items</h5>
+                    <p>Personal hygiene items to stay clean and healthy.</p>
+                </div>
+                <div class="kit-card-back">
+                    <h5>Hygiene Details</h5>
+                    <p>Include soap, sanitizer, toothbrush, and other essentials.</p>
+                </div>
+            </div>
+        </div>
+        <!-- Important Documents -->
+        <div class="col-md-4 col-lg-3 mb-4">
+            <div class="kit-card documents">
+                <div class="kit-card-front">
+                    <div class="kit-icon">📄</div>
+                    <h5>Important Documents</h5>
+                    <p>IDs, insurance policies, and other essential paperwork.</p>
+                </div>
+                <div class="kit-card-back">
+                    <h5>Documents Details</h5>
+                    <p>Ensure these documents are in waterproof containers.</p>
+                </div>
+            </div>
+        </div>
+        <!-- Cell Phone & Charger -->
+        <div class="col-md-4 col-lg-3 mb-4">
+            <div class="kit-card phone">
+                <div class="kit-card-front">
+                    <div class="kit-icon">📱</div>
+                    <h5>Cell Phone & Charger</h5>
+                    <p>Stay connected with backup power options.</p>
+                </div>
+                <div class="kit-card-back">
+                    <h5>Phone Details</h5>
+                    <p>Consider a power bank and extra charging cables.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Evacuation Plans Section -->
+<section id="evacuation-plans" class="container py-5">
+    <div class="section-title">
+        <h2>Family Evacuation Plans</h2>
+        <p>Plan your family's evacuation steps to stay safe during emergencies.</p>
+    </div>
+
+    <!-- Disaster Types Section -->
+    <div class="disaster-types">
+        <div class="disaster-type earthquake">
+            <h3><i class="fas fa-triangle-exclamation"></i> Earthquake</h3>
+            <p>Know how to act when an earthquake hits. Earthquakes are unpredictable, so always be prepared.</p>
+            <ul>
+                <li>Drop to the ground and take cover under a sturdy object.</li>
+                <li>Stay indoors until shaking stops, and avoid using elevators.</li>
+                <li>Evacuate to an open area if safe to do so, away from buildings.</li>
+            </ul>
+        </div>
+
+        <div class="disaster-type typhoon">
+            <h3><i class="fas fa-cloud-sun-rain"></i> Typhoon</h3>
+            <p>Typhoons can bring strong winds and heavy rainfall. Always stay informed and follow local government warnings.</p>
+            <ul>
+                <li>Stay indoors and away from windows and doors.</li>
+                <li>Move to a safer location if flooding is expected, or go to your Barangay evacuation center.</li>
+                <li>Have an emergency kit ready with food, water, and medical supplies.</li>
+            </ul>
+        </div>
+
+        <div class="disaster-type flood">
+            <h3><i class="fas fa-tint"></i> Flood</h3>
+            <p>Flooding can happen quickly, especially during heavy rains. Prepare your home and family to evacuate if needed.</p>
+            <ul>
+                <li>Move to higher ground immediately if you are in a flood-prone area.</li>
+                <li>Turn off utilities and avoid walking through floodwaters.</li>
+                <li>Follow evacuation routes and instructions from authorities or the Barangay.</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+
+    <!-- Hazard Map and Evacuation Centers Section -->
+<section id="resources" class="container py-5">
+    <div class="section-title">
+        <h2>Hazard Map & Evacuation Centers</h2>
+        <p>Locate nearby evacuation centers and understand hazard maps.</p>
+    </div>
+
+    <div class="resources-grid">
+        <!-- Hazard Hunter Resource -->
+        <div class="resource-card">
+            <div class="resource-icon-circle">
+                <img src="hazard.png" alt="Hazard Map Icon" />
+            </div>
+            <h3>Hazard Hunter PH</h3>
+            <p>Check for potential hazards in your area using the Hazard Hunter map by the Philippine Institute of Volcanology and Seismology.</p>
+            <a href="https://hazardhunter.georisk.gov.ph/" target="_blank" class="btn btn-primary">Visit Hazard Hunter PH</a>
+        </div>
+
+        <!-- Evacuation Centers Resource -->
+        <div class="resource-card">
+            <div class="resource-icon-circle">
+                <img src="center.jpg" alt="Evacuation Center Icon" />
+            </div>
+            <h3>NCR Evacuation Centers</h3>
+            <p>View a list of designated evacuation centers within the NCR region to stay prepared in case of an emergency.</p>
+            <a href="https://drive.google.com/drive/folders/1uha5gY0Byq5wZzstmJqdroXaB-NTeeh5" target="_blank" class="btn btn-primary">View Evacuation Centers</a>
+        </div>
+    </div>
+</section>
+
+</section>
+
+
+ <!-- Footer Section -->
+ <footer class="bg-dark text-white py-4">
+    <div class="container text-center">
+        <p>&copy; 2024 Foundation - All Rights Reserved</p>
+    </div>
+</footer>
+
+ <!-- Bootstrap CSS -->
+<link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- jQuery (required for Bootstrap's JavaScript plugins) -->
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+
+<!-- Bootstrap JavaScript -->
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.bundle.min.js"></script>
+
+<!-- Bootstrap JS -->
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    // JavaScript to handle the disaster type selection
+    document.getElementById('disaster-type').addEventListener('change', function() {
+        // Hide all evacuation plans
+        document.querySelectorAll('.evacuation-plan').forEach(function(plan) {
+            plan.style.display = 'none';
+        });
+
+        // Show the selected disaster plan
+        var selectedDisaster = this.value;
+        var selectedPlan = document.getElementById('evacuation-plan-' + selectedDisaster);
+        selectedPlan.style.display = 'block';
+    });
+
+    // Initialize with the default disaster type displayed (Earthquake)
+    document.getElementById('disaster-type').dispatchEvent(new Event('change'));
+</script>
+
+
+   </body>
+</html>

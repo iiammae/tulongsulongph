@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Basic First Aid Training</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: white; /* Light background */
+            color: #212529; /* Black text */
+        }
+        .navbar {
+            background-color: #000000; /* Black navbar */
+            margin-bottom: 20px;
+        }
+        .navbar-brand {
+            color: #f8c200; /* Yellow text for navbar */
+            font-weight: bold;
+            font-size: 1.8rem;
+        }
+        .progress {
+            height: 25px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            background-color: #333333; /* Darker progress bar background */
+        }
+        .progress-bar {
+            background-color: #f8c200; /* Yellow progress bar */
+            transition: width 0.5s ease;
+            border-radius: 20px;
+        }
+        .card {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            margin-bottom: 30px;
+            padding: 30px;
+            border-radius: 12px;
+            background-color: #ffffff; /* White card background */
+            color: #212529; /* Black text for content */
+            transition: transform 0.3s ease-in-out;
+        }
+        .card:hover {
+            transform: translateY(-10px); /* Hover effect */
+        }
+        .lesson-image {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            margin: 20px auto;
+            max-height: 400px;
+            border-radius: 8px;
+            transition: transform 0.3s ease-in-out;
+        }
+        .lesson-image:hover {
+            transform: scale(1.05); /* Hover effect for image */
+        }
+        footer {
+            padding: 15px;
+            background-color: #000000; /* Black footer */
+            color: #f8f9fa; /* White text */
+        }
+        footer a {
+            color: #f8c200; /* Yellow footer links */
+            text-decoration: none;
+            font-weight: bold;
+        }
+        /* Title styling with vertical line */
+        .page-title {
+            display: flex;
+            align-items: center;
+            font-size: 2rem;
+            font-weight: bold;
+            color: #000000; /* Black titles */
+        }
+        .page-title::before {
+            content: "|";
+            color: #f8c200; /* Yellow vertical line */
+            margin-right: 15px;
+            font-size: 40px;
+        }
+        .yellow-text {
+            color: black; /* Yellow text for emphasis */
+        }
+        .btn-primary {
+            border-radius: 50px;
+            padding: 12px 30px;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            background-color: #f8c200; /* Yellow button */
+            border: none;
+            transition: background-color 0.3s ease;
+        }
+        .btn-primary:hover {
+            background-color: #e0a800; /* Darker yellow on hover */
+        }
+        .btn-primary:focus {
+            box-shadow: 0 0 0 0.25rem rgba(255, 193, 7, 0.5); /* Focus effect */
+        }
+        .container {
+            max-width: 900px;
+        }
+        /* Align buttons side by side */
+        .button-group {
+            display: flex;
+            justify-content: space-between;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">First Aid Training</a>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <!-- Progress Bar -->
+        <div class="progress mb-4">
+            <div class="progress-bar" role="progressbar" style="width: 100%;" aria-valuenow="20" aria-valuemin="0" aria-valuemax="100">
+                100%
+            </div>
+        </div>
+
+        <!-- Lesson Content -->
+        <div class="card">
+            <div class="card-body">
+                <!-- Main Title inside the card -->
+                <div class="page-title">
+                    <span class="yellow-text">Basic First Aid</span>
+                </div>
+
+                <p><strong>Definition/Purpose of Basic First Aid:</strong> First aid is the initial assistance provided to someone who is injured or ill. It can involve a variety of tasks, from cleaning and bandaging a wound to performing CPR. The goal is to preserve life, prevent the condition from worsening, and promote recovery.</p>
+
+                <img src="response7.png" alt="Basic First Aid Steps" class="lesson-image">
+
+                <!-- Secondary Titles inside the card -->
+                <div class="page-title mt-4">
+                    <span class="yellow-text">Common First Aid Procedures</span>
+                </div>
+                <p>Below are common first aid procedures for injuries and illnesses:</p>
+                <ul>
+                    <li><strong>CPR:</strong> Cardiopulmonary resuscitation for a person who is unresponsive and not breathing.</li>
+                    <li><strong>Burns:</strong> Cooling the burn with cold water and applying a sterile dressing.</li>
+                    <li><strong>Bleeding:</strong> Applying pressure to a wound to stop the bleeding.</li>
+                    <li><strong>Choking:</strong> Performing the Heimlich maneuver to clear the airway.</li>
+                    <li><strong>Fractures:</strong> Stabilizing a broken bone with splints until medical help arrives.</li>
+                </ul>
+
+                <div class="page-title mt-4">
+                    <span class="yellow-text">Steps for Handling an Emergency</span>
+                </div>
+                <p>When faced with an emergency, follow these steps:</p>
+                <ol>
+                    <li><strong>Assess the situation:</strong> Check for any immediate dangers, and determine the nature of the injury or illness.</li>
+                    <li><strong>Call for help:</strong> Dial emergency services (911 or the appropriate number in your area).</li>
+                    <li><strong>Provide care:</strong> Administer first aid based on the injury or illness.</li>
+                    <li><strong>Monitor the person:</strong> Keep the person calm and monitor their condition until help arrives.</li>
+                </ol>
+
+                <div class="text-center">
+                    <img src="response8.jpg" alt="First Aid Techniques" class="lesson-image">
+                </div>
+
+                <!-- Button Group -->
+                <div class="button-group mt-3">
+                    <a href="cprtraining.html" class="btn btn-primary">Finish Training</a>
+                    <a href="reponsetraining.html" class="btn btn-primary">Continue to Next Lesson</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="text-center mt-4">
+        <p>&copy; 2024 First Aid Training. <a href="index.html">Home</a></p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

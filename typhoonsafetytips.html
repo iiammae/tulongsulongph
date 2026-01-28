@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fire Safety Tips - Red Cross</title>
+    <link href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome CDN link -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* General styling */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+/* Header section */
+header {
+    position: relative;
+    text-align: center;
+    color: #fcb600;
+    background: url('typhoonbg.jpg') no-repeat center center/cover;
+    height: 400px; /* Adjust height as needed */
+    margin-top: 120px; /* Push the header below the navbar */
+    display: flex;
+    align-items: center; /* Vertically center the content */
+    justify-content: center; /* Horizontally center the content */
+    overflow: hidden; /* Prevent overflow */
+}
+
+/* Overlay with gradient */
+header .overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1; /* Ensure it stays behind the content */
+}
+
+/* Header Text Styling */
+header .container {
+    position: relative;
+    z-index: 2; /* Ensure the text stays on top of the overlay */
+    padding: 0 20px;
+    max-width: 700px; /* Limit width for readability */
+    text-align: center;
+}
+
+header h1 {
+    font-size: 3rem;
+    font-weight: bold;
+    margin: 0;
+    padding-top: 30px; /* Adjust padding for better spacing */
+    text-transform: uppercase; /* Make the heading stand out */
+    letter-spacing: 2px; /* Add space between letters for a cleaner look */
+    line-height: 1.2;
+    animation: fadeIn 1.5s ease-out; /* Add fade-in animation */
+}
+
+/* Subheading Styling */
+header p {
+    font-size: 1.3rem;
+    margin-top: 15px;
+    line-height: 1.5;
+    max-width: 600px; /* Restrict width for better readability */
+    margin-left: auto;
+    margin-right: auto;
+    animation: fadeIn 2s ease-out; /* Add fade-in animation with delay */
+    color: white;
+}
+
+/* Fade-In Animation */
+@keyframes fadeIn {
+    0% {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* Safety Tips Section Styling */
+.safety-tips {
+    padding: 60px 30px;
+    background-color: #fafafa; /* Soft light background */
+    text-align: left;
+    font-family: 'Roboto', sans-serif; /* Modern font */
+}
+
+.safety-tips .header h2 {
+    font-size: 2.2rem;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    line-height: 1.3;
+}
+
+.safety-tips .header h2:before {
+    content: "";
+    display: inline-block;
+    width: 6px;
+    height: 40px;
+    background-color: #fcb600;
+    margin-right: 15px;
+    border-radius: 5px;
+}
+
+.safety-tips .header p {
+    font-size: 1.1rem;
+    color: #666;
+    line-height: 1.8;
+    margin-bottom: 30px;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+}
+
+.accordion {
+    border-top: 1px solid #ddd;
+    margin-top: 30px;
+}
+
+.accordion-item {
+    border-bottom: 1px solid #ddd;
+    margin-bottom: 20px;
+}
+
+.accordion-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: none;
+    border: none;
+    width: 100%;
+    text-align: left;
+    padding: 20px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #444;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.accordion-header:hover {
+    background-color: #fcb600;
+    color: white;
+}
+
+.accordion-content {
+    display: none;
+    padding: 15px 0;
+    font-size: 1rem;
+    color: #555;
+    line-height: 1.6;
+    padding-left: 20px;
+    background-color: #fff;
+    border-radius: 5px;
+}
+
+.accordion-content ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.accordion-content li {
+    margin: 10px 0;
+    padding-left: 20px;
+    position: relative;
+}
+
+.accordion-content li::before {
+    content: '•';
+    color: #fcb600;
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.arrow {
+    font-size: 1.3rem;
+    color: #fcb600;
+    transition: transform 0.3s;
+}
+
+.accordion-item.active .arrow {
+    transform: rotate(180deg);
+}
+
+.accordion-item.active .accordion-content {
+    display: block;
+}
+
+/* Adding hover effects to list items for better interaction */
+.accordion-content li:hover {
+    background-color: #f9f9f9;
+    padding-left: 30px;
+    transition: all 0.3s;
+}
+
+.accordion-content li strong {
+    font-weight: bold;
+    color: #333;
+}
+
+/* Typhoon Steps Section Styling */
+.typhoon-steps {
+    padding: 60px 30px;
+    background-color: #fafafa; /* Soft light background */
+    text-align: left;
+    font-family: 'Roboto', sans-serif; /* Modern font */
+}
+
+.typhoon-steps .header h2 {
+    font-size: 2.2rem;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    line-height: 1.3;
+}
+
+.typhoon-steps .header h2:before {
+    content: "";
+    display: inline-block;
+    width: 6px;
+    height: 40px;
+    background-color: #fcb600; /* Yellow accent */
+    margin-right: 15px;
+    border-radius: 5px;
+}
+
+.typhoon-steps .header p {
+    font-size: 1.1rem;
+    color: #666;
+    line-height: 1.8;
+    margin-bottom: 30px;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+}
+
+.typhoon-steps .steps {
+    display: flex;
+    gap: 20px;
+    justify-content: space-between;
+}
+
+.typhoon-steps .image {
+    flex: 1;
+    position: relative;
+}
+
+.typhoon-steps .image img {
+    width: 100%;
+    border-radius: 8px;
+    transition: opacity 0.3s ease;
+}
+
+.typhoon-steps .content {
+    flex: 1;
+    text-align: left;
+    padding: 20px;
+}
+
+.typhoon-steps .content h3 {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #000;
+    margin-bottom: 10px;
+}
+
+.typhoon-steps .content hr {
+    border: none;
+    border-top: 2px solid #ddd;
+    margin: 10px 0;
+}
+
+.typhoon-steps .content p {
+    font-size: 1rem;
+    color: #555;
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+.typhoon-steps .content ul {
+    list-style: disc;
+    padding-left: 20px;
+    margin-bottom: 20px;
+}
+
+.typhoon-steps .pagination {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.step-btn {
+    width: 60px;
+    height: 60px;
+    font-size: 1.5rem;
+    border-radius: 50%;
+    border: 2px solid #ddd;
+    background-color: #fff;
+    font-weight: bold;
+    color: #555;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.step-btn.active {
+    border-color: #fcb600;
+    color: #000;
+    background-color: #fcb600;
+}
+
+
+
+.step-btn:hover {
+    background-color: #fcb600;
+    color: #fff;
+}
+
+.step-content {
+    display: none; /* Hide all steps by default */
+}
+
+.step-content.active {
+    display: block; /* Only show the active step */
+}
+
+/* Media query for mobile devices */
+@media (max-width: 768px) {
+    .typhoon-steps .steps {
+        flex-direction: column;
+    }
+}
+
+
+/* Video section */
+.video-section {
+    background-color: #f9f9f9; /* Light background for contrast */
+    padding: 40px 20px;
+    text-align: left; /* Left align the content */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Subtle shadow around the section */
+    border-radius: 8px; /* Rounded corners */
+    transition: box-shadow 0.3s ease-in-out; /* Smooth shadow transition */
+}
+
+.video-section:hover {
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2); /* Darker shadow on hover */
+}
+
+.video-section h2 {
+    font-size: 2.2rem;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    line-height: 1.3;
+    text-align: left; /* Align title text to the left */
+    position: relative; /* Keep the title structure unchanged */
+}
+
+.video-section h2:before {
+    content: "";
+    display: inline-block;
+    width: 6px;
+    height: 40px;
+    background-color: #fcb600;
+    margin-right: 15px;
+    border-radius: 5px;
+}
+
+.video-section iframe {
+    width: 100%;
+    max-width: 560px;
+    height: 315px;
+    border: none;
+    border-radius: 10px; /* Rounded corners for the video */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Subtle shadow around the video */
+    transition: transform 0.3s ease, box-shadow 0.3s ease; /* Smooth animation for hover effect */
+}
+
+.video-section iframe:hover {
+    transform: scale(1.05); /* Slight zoom effect on hover */
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2); /* Darker shadow on hover */
+}
+
+/* Download Resources Section */
+.download-resources {
+    background-color: #f9f9f9;
+    padding: 40px 20px;
+    text-align: left;
+}
+
+.download-resources .header h2 {
+    font-size: 2.2rem;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    line-height: 1.3;
+}
+
+.download-resources .header h2:before {
+    content: "";
+    display: inline-block;
+    width: 6px;
+    height: 40px;
+    background-color: #fcb600;
+    margin-right: 15px;
+    border-radius: 5px;
+}
+
+.download-resources .header p {
+    font-size: 1.1rem;
+    color: #666;
+    line-height: 1.8;
+    margin-bottom: 20px;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+}
+
+.download-links ul {
+    list-style: none;
+    padding: 0;
+}
+
+.download-links ul li {
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+}
+
+.download-links ul li a {
+    color: #fcb600;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.download-links ul li a:hover {
+    color: #333;
+    text-decoration: underline;
+}
+
+    </style>
+</head>
+<body>
+<!-- Navigation Section -->
+<nav class="navbar navbar-expand-lg fixed-top">
+    <!-- Top Black Bar -->
+    <div class="top-bar">
+        <div class="container d-flex justify-content-between align-items-center">
+            <!-- Crisis Alert -->
+            <span class="crisis-alert text-danger">
+                &#9888; <strong>Crisis watch:</strong> <a href="#" class="text-warning">Humanitarian crisis in Sudan</a>
+            </span>
+            <!-- Top Links with Social Media Icons -->
+            <div class="top-links d-flex align-items-center">
+                <a href="#" class="text-white">Log in</a> |
+                <a href="#" class="text-white">Careers</a> |
+                <a href="#" class="text-white">Volunteer</a> |
+                <a href="#" class="text-white">U.S./Global</a>
+                <!-- Social Media Icons -->
+                <div class="social-icons ml-3">
+                    <a href="#" class="text-white"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="text-white"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="text-white"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="text-white"><i class="fab fa-youtube"></i></a>
+                    <a href="#" class="text-white"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <nav class="main-navbar">
+        <div class="container">
+            <!-- Link the logo to index.html -->
+            <a class="navbar-brand" href="index.html">
+                <img src="logo.png" alt="Logo">
+            </a>
+            <ul class="navbar-nav">
+                <!-- WHO WE ARE Dropdown -->
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="whoWeAreDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">WHO WE ARE</a>
+                    <ul class="dropdown-menu" aria-labelledby="whoWeAreDropdown">
+                        <li><a class="dropdown-item" href="#">Mission & Vision</a></li>
+                        <li><a class="dropdown-item" href="#">Leadership</a></li>
+                        <li><a class="dropdown-item" href="#">Celebrity & Entertainment Partnerships</a></li>
+                        <li><a class="dropdown-item" href="#">Diversity,Equality,Inclusions</a></li>
+                    </ul>
+                </li>
+                <!-- WHAT WE DO Dropdown -->
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="whatWeDoDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">WHAT WE DO</a>
+                    <ul class="dropdown-menu" aria-labelledby="whatWeDoDropdown">
+                        <li><a class="dropdown-item" href="#">Disaster Preparedness</a></li>
+                        <li><a class="dropdown-item" href="#">Community Reporting</a></li>
+                        <li><a class="dropdown-item" href="#">Emergency Contact</a></li>
+                        <li><a class="dropdown-item" href="#">Relief and Recovery</a></li>
+                        <li><a class="dropdown-item" href="#">Volunteer Network</a></li>
+                    </ul>
+                </li>
+                <!-- HOW TO HELP Dropdown -->
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="howToHelpDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">HOW TO HELP</a>
+                    <ul class="dropdown-menu" aria-labelledby="howToHelpDropdown">
+                        <li><a class="dropdown-item" href="#">Donate</a></li>
+                        <li><a class="dropdown-item" href="#">Start a Fundraising Campaign</a></li>
+                    </ul>
+                </li>
+                                <!-- TRAININGS AND CERTIFICATIONS Dropdown -->
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="trainingsDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">TRAININGS AND CERTIFICATIONS</a>
+                    <ul class="dropdown-menu" aria-labelledby="trainingsDropdown">
+                        <li><a class="dropdown-item" href="#">Community Emergency Response Team</a></li>
+                        <li><a class="dropdown-item" href="#">First Aid and CPR</a></li>
+                        <li><a class="dropdown-item" href="#">Disaster Risk Reduction and Management</a></li>
+                        <li><a class="dropdown-item" href="#">Fire Safety and Evacuation</a></li>
+                    </ul>
+                </li>
+
+
+                <!-- Search Icon -->
+                <li class="nav-item">
+                    <a class="search-icon">
+                        <i class="fas fa-search"></i>
+                    </a>
+                </li>
+                <!-- Donate Button -->
+                <li class="nav-item">
+                    <a href="donate.html" class="btn btn-donate-box">Donate</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+    </nav>
+
+
+<!-- Header Section -->
+<header>
+    <div class="overlay"></div>
+    <div class="container">
+        <h1>Typhoon Safety Tips</h1>
+        <p>Learn how to prepare, protect, and respond effectively during a typhoon.</p>
+    </div>
+</header>
+
+
+<!-- Typhoon Safety Tips Section -->
+<section class="safety-tips">
+    <div class="container">
+        <div class="header">
+            <h2>Top Dos and Don'ts for Typhoon Safety</h2>
+            <p>
+                Follow these essential dos and don'ts to keep yourself and your loved ones safe during a typhoon.
+            </p>
+        </div>
+        <div class="accordion">
+            <!-- Dos for Typhoon Safety -->
+            <div class="accordion-item">
+                <button class="accordion-header" onclick="toggleAccordion(this)">
+                    <span>Dos for Typhoon Safety</span>
+                    <span class="arrow">▼</span>
+                </button>
+                <div class="accordion-content">
+                    <ul>
+                        <li><strong>Do</strong> stay updated on weather forecasts and alerts from trusted sources.</li>
+                        <li><strong>Do</strong> secure outdoor furniture, plants, and other objects that may be blown away by strong winds.</li>
+                        <li><strong>Do</strong> stock up on emergency supplies, including food, water, flashlights, batteries, and a first aid kit.</li>
+                        <li><strong>Do</strong> charge your devices and keep a power bank ready in case of power outages.</li>
+                        <li><strong>Do</strong> create an evacuation plan and know the nearest safe zones or shelters.</li>
+                        <li><strong>Do</strong> stay indoors during the typhoon and keep away from windows and glass doors.</li>
+                    </ul>
+                </div>
+            </div>
+            <!-- Don'ts for Typhoon Safety -->
+            <div class="accordion-item">
+                <button class="accordion-header" onclick="toggleAccordion(this)">
+                    <span>Don'ts for Typhoon Safety</span>
+                    <span class="arrow">▼</span>
+                </button>
+                <div class="accordion-content">
+                    <ul>
+                        <li><strong>Don't</strong> ignore warnings or evacuation orders from authorities.</li>
+                        <li><strong>Don't</strong> drive through flooded areas; even shallow water can sweep vehicles away.</li>
+                        <li><strong>Don't</strong> leave pets or livestock unattended; ensure their safety during the typhoon.</li>
+                        <li><strong>Don't</strong> use candles for lighting during power outages; use flashlights to avoid fire hazards.</li>
+                        <li><strong>Don't</strong> go outside to inspect damage until authorities declare it safe to do so.</li>
+                        <li><strong>Don't</strong> assume the danger is over immediately after the eye of the typhoon passes; strong winds can resume.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Typhoon Steps Section -->
+<section class="typhoon-steps">
+    <div class="container">
+        <div class="header">
+            <h2>What to Do Before, During, and After a Typhoon</h2>
+            <p>
+                Understanding how to act at every stage of a typhoon can save lives. Follow these steps to prepare, stay safe, and recover effectively.
+            </p>
+        </div>
+
+        <!-- Steps Content -->
+        <div class="steps">
+            <div class="image">
+                <img id="step-image" src="TPsaeftytips1.jpg" alt="Typhoon Safety Step">
+                <div class="pagination">
+                    <button class="step-btn active" onclick="showStep(1)">1</button>
+                    <button class="step-btn" onclick="showStep(2)">2</button>
+                    <button class="step-btn" onclick="showStep(3)">3</button>
+                </div>
+            </div>
+
+            <div class="content">
+                <!-- Step 1: Before a Typhoon -->
+                <div id="step-1" class="step-content active">
+                    <h3 id="step-title">Before a Typhoon</h3>
+                    <hr />
+                    <p id="step-description"></p>
+                    <ul>
+                        <li>Secure your home by reinforcing windows, doors, and roofs if possible.</li>
+                        <li>Stock up on essential supplies like food, water, batteries, flashlights, and medications.</li>
+                        <li>Keep important documents in waterproof containers.</li>
+                        <li>Prepare an evacuation plan and know the location of the nearest shelter.</li>
+                        <li>Stay updated on weather alerts and evacuation orders from authorities.</li>
+                    </ul>
+                </div>
+
+                <!-- Step 2: During a Typhoon -->
+                <div id="step-2" class="step-content">
+                    <h3>During a Typhoon</h3>
+                    <hr />
+                    <ul>
+                        <li>Stay indoors and away from windows, doors, and glass panels.</li>
+                        <li>Monitor updates from reliable sources about the typhoon's progress and safety advisories.</li>
+                        <li>Avoid using electrical appliances and stay away from electrical outlets in case of flooding.</li>
+                        <li>Do not venture outside until authorities confirm it is safe.</li>
+                    </ul>
+                </div>
+
+                <!-- Step 3: After a Typhoon -->
+                <div id="step-3" class="step-content">
+                    <h3>After a Typhoon</h3>
+                    <hr />
+                    <ul>
+                        <li>Check for injuries and provide first aid if necessary.</li>
+                        <li>Inspect your home for damages and avoid using electrical appliances until inspected by professionals.</li>
+                        <li>Clear debris cautiously and report downed power lines or other hazards to authorities.</li>
+                        <li>Continue listening to local news for updates on weather conditions and recovery efforts.</li>
+                        <li>Help neighbors, especially those who may need additional assistance, such as the elderly or disabled.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+   <!-- Video Section -->
+<section class="video-section">
+    <div class="container">
+        <h2>How to Stay Safe During an Earthquake</h2>
+        <iframe src="https://www.youtube.com/embed/KDZ_AfZ1HwA?start=1" allowfullscreen></iframe>
+    </div>
+</section>
+
+<!-- Typhoon Safety Resources Section -->
+<section class="download-resources">
+    <div class="container">
+        <div class="header">
+            <h2>Download Typhoon Safety Checklists and Fact Sheets</h2>
+            <p>
+                Get ready for typhoons with these helpful resources. Download checklists and fact sheets to ensure you're prepared.
+            </p>
+        </div>
+        <div class="download-links">
+            <ul>
+                <li>
+                    <a href="https://climate.gov.ph/files/Disaster_Preparedness_First_Aid_Handbook.pdf" target="_blank">
+                        Disaster Preparedness First Aid Handbook (PDF)
+                    </a>
+                </li>
+                <li>
+                    <a href="https://doe.gov.ph/sites/default/files/pdf/consumer_connect/disaster_preparedness_typhoon.pdf" target="_blank">
+                        Typhoon Disaster Preparedness (DOE PDF)
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.cucgov.org/cuc_content/uploads/2021/02/CUC-TYPHOON-PREPAREDNESS-SAFETY-TIPS.FOR-WEBSITE.2021.FINAL_.pdf" target="_blank">
+                        Typhoon Preparedness Safety Tips (CUC PDF)
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+
+
+    <!-- Footer Section -->
+ <footer class="bg-dark text-white py-4">
+    <div class="container text-center">
+        <p>&copy; 2024 Foundation - All Rights Reserved</p>
+    </div>
+</footer>
+
+    <!-- Bootstrap JS & Dependencies -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.3/dist/umd/popper.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <script> 
+        function toggleAccordion(button) {
+            const accordionItem = button.parentElement;
+            const isActive = accordionItem.classList.contains('active');
+            
+            // Collapse all accordion items
+            document.querySelectorAll('.accordion-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            // Toggle the clicked accordion item
+            if (!isActive) {
+                accordionItem.classList.add('active');
+            }
+        }
+        </script>
+    <script>
+    const steps = [
+    {
+        title: "Before a Typhoon",
+        description: "Secure your home, stock up on essential supplies, and prepare an evacuation plan.",
+        image: "TPsaeftytips1.jpg"
+    },
+    {
+        title: "During a Typhoon",
+        description: "Stay indoors, monitor updates, and avoid using electrical appliances during flooding.",
+        image: "TPsafetytips2.jpg"
+    },
+    {
+        title: "After a Typhoon",
+        description: "Check for injuries, inspect your home for damage, and assist neighbors in need.",
+        image: "TPsafetytips3.jpg"
+    }
+];
+
+function showStep(stepIndex) {
+    // Update content
+    const step = steps[stepIndex - 1];
+    document.getElementById("step-title").innerText = step.title;
+    document.getElementById("step-description").innerText = step.description;
+    document.getElementById("step-image").src = step.image;
+
+    // Hide all steps and show the selected one
+    const stepContents = document.querySelectorAll(".step-content");
+    stepContents.forEach(content => content.classList.remove("active"));
+    document.getElementById("step-" + stepIndex).classList.add("active");
+
+    // Update active button
+    document.querySelectorAll(".step-btn").forEach((btn, index) => {
+        btn.classList.toggle("active", index === stepIndex - 1);
+    });
+}
+</script>
+</body>
+</html>
